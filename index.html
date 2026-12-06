@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
-<meta name="app-version" content="1.4.0"/>
+<meta name="app-version" content="1.4.2"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -167,7 +167,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
     <div class="logo" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.75 3.75 0 0 1 17.5 18H7Z" fill="#fff"/><path d="M12 12v5M9.8 14.8 12 12.6l2.2 2.2" stroke="#0E7C6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div class="t"><b>DrivePool</b><span id="barSub">Penyimpanan Drive gabungan</span></div>
+    <div class="t"><b>DrivePool</b><span id="barSub"></span></div>
     <button class="iconbtn" id="profileBtn" type="button" aria-label="Profil akun">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>
     </button>
@@ -197,57 +197,36 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
     <!-- CONNECT -->
     <section class="card" id="connectCard">
       <h2 id="connectTitle">Masuk & hubungkan Drive</h2>
-      <p class="sub" id="connectSub">Satu ketukan: login pakai akun Google kamu, Drive langsung terhubung. Penyimpanan tiap pengguna terpisah — file kamu hanya bisa dibuka oleh akun kamu.</p>
       <button class="btn btn-google" id="googleBtn" type="button"><span class="g">G</span> Masuk dengan Google</button>
       <button class="btn btn-ghost" id="extraBtn" type="button" style="margin-top:10px;display:none">+ Hubungkan akun Drive lain</button>
-      <button class="btn btn-ghost" id="signOutBtn" type="button" style="margin-top:10px;display:none">Keluar dari akun</button>
-      <div class="statusline"><span class="dot" id="modeDot"></span><span id="modeText">Belum masuk. Ketuk tombol di atas untuk mulai.</span></div>
     </section>
 
     <!-- INSTALL (PWA) -->
     <section class="card" id="installCard">
       <h2>Install DrivePool di HP</h2>
-      <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
       <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
       <button class="btn btn-ghost" id="updateCheckBtn" type="button" style="margin-top:10px">↻ Periksa pembaruan</button>
-      <p class="note">Versi saat ini: <b id="appVersionText">1.4.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
-      <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
-      <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
+      <p class="note" id="installedHint" style="display:none">DrivePool sudah ter-install di perangkat ini.</p>
     </section>
 
     <!-- ACCOUNTS -->
     <section class="card" id="akun">
       <h2>Akun Drive terhubung</h2>
-      <p class="sub">Setiap akun menambah kuota ke kolam yang sama. Akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru — upload otomatis dialihkan ke Drive lain.</p>
       <div id="accountList"></div>
-      <div id="accountEmpty" class="empty">Belum ada akun terhubung.<br>Ketuk “Masuk dengan Google” di atas.</div>
+      <div id="accountEmpty" class="empty">Belum ada akun terhubung.</div>
       <label for="strategy" style="margin-top:8px">Strategi penempatan file baru</label>
       <select id="strategy">
         <option value="balanced">Seimbang otomatis — ke akun paling lega</option>
         <option value="fill">Isi berurutan — penuhkan akun pertama dulu</option>
       </select>
-      <p class="note">Cadangan 1 GB selalu aktif di semua strategi: begitu sisa kuota satu akun mencapai 1 GB, akun itu tidak menerima file baru lagi dan upload berikutnya otomatis pindah ke Drive lain.</p>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="card" id="carakerja">
-      <h2>Cara kerja penyimpanan</h2>
-      <p class="sub">Semua akun Drive kamu digabung jadi satu kolam penyimpanan:</p>
-      <ol class="steps-ol">
-        <li><b>Satu kolam, banyak Drive</b> — tiap akun Google yang terhubung menyumbang kuota aslinya (umumnya 15 GB) ke total penyimpanan gabungan di beranda.</li>
-        <li><b>Upload dipilihkan otomatis</b> — setiap file baru masuk ke akun tujuan sesuai strategi di atas, dan tetap tersimpan di Drive akun tersebut. Galeri menampilkan semua file dari semua akun dalam satu daftar.</li>
-        <li><b>Cadangan 1 GB per akun</b> — begitu sisa kuota satu akun mencapai 1 GB, akun itu dianggap penuh: file baru otomatis dialihkan ke Drive lain yang masih lega, jadi tidak ada akun yang terisi sampai 100%. Akun yang sedang dalam masa cadangan ditandai di daftar akun.</li>
-        <li><b>Semua akun penuh?</b> — kalau semua akun sudah masuk cadangan 1 GB atau tidak muat, upload ditahan dan kamu diminta menghubungkan akun Drive lain. Menghapus file membebaskan kuota dan akun bisa menerima file lagi.</li>
-      </ol>
-    </section>
 
     <!-- UPLOAD + FILES -->
     <section class="card" id="file">
       <h2>File saya</h2>
-      <p class="sub">Foto, video, musik, PDF, ZIP — semua diterima dan tampil dalam satu galeri.</p>
       <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Pilih file untuk diupload">
         <strong>+ Upload file</strong>
-        <p>Tarik &amp; letakkan di sini, atau ketuk untuk memilih</p>
       </div>
       <input type="file" id="fileInput" multiple hidden>
       <div class="searchrow" style="margin-top:14px">
@@ -267,10 +246,9 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
         <button class="chip" data-cat="lainnya" type="button">Lainnya</button>
       </div>
       <div id="fileGrid" class="filegrid"></div>
-      <div id="fileEmpty" class="empty">Belum ada file di sini.<br>Upload file pertamamu lewat tombol +.</div>
+      <div id="fileEmpty" class="empty">Belum ada file.</div>
     </section>
 
-    <footer>DrivePool — foto, video, musik &amp; dokumen dari banyak akun Drive, dalam satu aplikasi.</footer>
   </main>
 
   <!-- FAB -->
@@ -292,7 +270,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <div class="avatar" id="profAvatar" style="width:56px;height:56px;font-size:22px;background:var(--primary)">?</div>
       <div style="flex:1;min-width:0">
         <h3 id="profName" style="margin:0">Belum masuk</h3>
-        <p id="profEmail" style="color:var(--muted);font-size:13.5px;margin:2px 0 0;word-break:break-all">Masuk dengan Google untuk menghubungkan Drive kamu.</p>
+        <p id="profEmail" style="color:var(--muted);font-size:13.5px;margin:2px 0 0;word-break:break-all"></p>
       </div>
     </div>
     <div id="profAccounts"></div>
@@ -306,16 +284,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <!-- SETUP / HELP DIALOG -->
 <dialog id="setupDialog">
   <div class="sheet">
-    <h3>Login Google &amp; Drive sudah aktif</h3>
-    <p style="color:var(--muted);font-size:13.5px;margin:0">Aplikasi ini sudah terhubung ke proyek Firebase <b style="color:var(--ink)">DrivePool</b> dan <b style="color:var(--ink)">Google Drive API</b>. Tidak ada formulir yang perlu diisi — cukup ketuk “Masuk dengan Google” dan pilih akun Google yang tersimpan di perangkatmu.</p>
-    <ol class="steps-ol">
-      <li><b>Masuk dengan Google</b> — login resmi Google (Firebase Authentication). Pemilih akun Google muncul otomatis, jadi akun yang sudah tersimpan di HP/browser tinggal dipilih. Data login &amp; daftar file tersimpan di <b>Firestore</b>, terpisah per pengguna.</li>
-      <li><b>Drive langsung terhubung</b> — izin Drive diminta sekali saat login, kuota asli akunmu terbaca otomatis dari Google.</li>
-      <li><b>Akun tambahan</b> — tombol “Hubungkan akun Drive lain” memakai OAuth resmi Google, jadi tiap akun menambah kuota aslinya ke kolam yang sama.</li>
-      <li><b>Cadangan 1 GB</b> — akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru; upload otomatis dialihkan ke Drive lain agar tidak ada akun yang penuh total.</li>
-      <li><b>Install di HP</b> — DrivePool adalah PWA: ketuk “Install aplikasi” di Beranda (Android/Chrome) atau Bagikan → “Tambahkan ke Layar Utama” (iPhone/Safari).</li>
-    </ol>
-    <div class="note">Token akses Drive tidak disimpan di perangkat; kalau aplikasi ditutup, akun tambahan mungkin perlu dihubungkan ulang sekali. File &amp; catatan di Firestore tetap aman di akunmu.</div>
+    <h3>Bantuan</h3>
     <button class="btn btn-ghost" type="button" style="margin-top:10px" onclick="document.getElementById('setupDialog').close()">Tutup</button>
   </div>
 </dialog>
@@ -356,7 +325,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <div class="toast" id="toast"></div>
 
 <script>
-var APP_VERSION="1.4.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var APP_VERSION="1.4.2"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
 var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
 var RESERVE_BYTES=1024*1024*1024; // cadangan 1 GB per akun: akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
@@ -562,7 +531,7 @@ function render(){
     var inReserve=accountFree(a)<=RESERVE_BYTES;
     var div=document.createElement("div"); div.className="account";
     var av = a.photo? '<img src="'+esc(a.photo)+'" alt="">' : esc(a.name.trim().charAt(0).toUpperCase()||"G");
-    var resv = inReserve? '<span style="display:inline-block;margin-top:6px;background:var(--gold-soft);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px">Cadangan 1 GB aktif — file baru dialihkan ke Drive lain</span>' : '';
+    var resv = inReserve? '<span style="display:inline-block;margin-top:6px;background:var(--gold-soft);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px">Cadangan 1 GB aktif</span>' : '';
     div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+(inReserve? "var(--gold)" : a.color)+'"></i></div><span>Sisa kuota '+fmt(Math.max(0,a.quotaBytes-used))+' • terpakai '+fmt(used)+' dari '+fmt(a.quotaBytes)+'</span>'+resv+'</div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
     div.querySelector("b").textContent=a.name;
     div.querySelectorAll("span")[0].textContent=a.email+" • "+fmt(a.quotaBytes);
@@ -575,20 +544,15 @@ function render(){
   else if(currentUser){ pb.innerHTML='<span style="font-weight:800;font-size:16px">'+esc((currentUser.displayName||currentUser.email||"G").trim().charAt(0).toUpperCase())+'</span>'; }
   else { pb.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>'; }
   // connect card state
-  var signed = !!currentUser;
-  $("modeDot").className = "dot"+(signed?" on":"");
   if(currentUser){
-    $("connectTitle").textContent="Halo, "+(currentUser.displayName||"Pengguna");
-    $("connectSub").textContent="Kamu masuk sebagai "+currentUser.email+". File tersimpan di Drive kamu dan tercatat di database Firebase milik akunmu — tidak tercampur dengan pengguna lain.";
-    $("modeText").textContent="Mode online: Firebase + Google Drive aktif.";
-    $("googleBtn").style.display="none"; $("extraBtn").style.display=""; $("signOutBtn").style.display="";
+    $("connectTitle").style.display="none";
+    $("googleBtn").style.display="none"; $("extraBtn").style.display="";
     $("barSub").textContent=currentUser.email;
   } else {
+    $("connectTitle").style.display="";
     $("connectTitle").textContent="Masuk & hubungkan Drive";
-    $("connectSub").textContent="Satu ketukan: login pakai akun Google kamu, Drive langsung terhubung. Penyimpanan tiap pengguna terpisah — file kamu hanya bisa dibuka oleh akun kamu.";
-    $("modeText").textContent="Firebase DrivePool aktif. Ketuk tombol di atas untuk masuk.";
-    $("googleBtn").style.display=""; $("extraBtn").style.display="none"; $("signOutBtn").style.display="none";
-    $("barSub").textContent="Penyimpanan Drive gabungan";
+    $("googleBtn").style.display=""; $("extraBtn").style.display="none";
+    $("barSub").textContent="";
   }
   renderFiles();
 }
@@ -908,7 +872,7 @@ function signOutAll(){
 function fillProfile(){
   var signed=!!currentUser;
   $("profName").textContent = signed? (currentUser.displayName||"Pengguna Google") : "Belum masuk";
-  $("profEmail").textContent = signed? (currentUser.email||"") : "Masuk dengan Google untuk menghubungkan Drive kamu.";
+  $("profEmail").textContent = signed? (currentUser.email||"") : "";
   var av=$("profAvatar");
   if(signed && currentUser.photoURL){ av.innerHTML='<img src="'+esc(currentUser.photoURL)+'" alt="">'; av.style.background="transparent"; av.textContent=""; }
   else { av.innerHTML=""; av.style.background="var(--primary)"; av.textContent = signed? (currentUser.displayName||currentUser.email||"G").trim().charAt(0).toUpperCase() : "?"; }
@@ -917,16 +881,12 @@ function fillProfile(){
     accounts.forEach(function(a){
       var used=accountUsed(a.id);
       var row=document.createElement("div"); row.className="note"; row.style.marginTop="10px";
-      row.innerHTML="<b></b> <span></span><br>Sisa kuota: <b class='free'></b> dari "+fmt(a.quotaBytes)+" • terpakai "+fmt(used)+(accountFree(a)<=RESERVE_BYTES? "<br><b>Cadangan 1 GB aktif</b> — file baru dialihkan ke Drive lain.":"");
+      row.innerHTML="<b></b> <span></span><br>Sisa kuota: <b class='free'></b> dari "+fmt(a.quotaBytes)+" • terpakai "+fmt(used)+(accountFree(a)<=RESERVE_BYTES? "<br><b>Cadangan 1 GB aktif</b>":"");
       row.querySelector("b").textContent=a.name;
       row.querySelector("span").textContent="("+a.email+")";
       row.querySelector(".free").textContent=fmt(Math.max(0,a.quotaBytes-used));
       wrap.appendChild(row);
     });
-  } else if(signed){
-    var n=document.createElement("div"); n.className="note"; n.style.marginTop="10px";
-    n.textContent="Kuota Drive belum terbaca untuk akun ini. Ketuk “Perbarui kuota Drive” di bawah, atau hubungkan akun Drive dari Beranda.";
-    wrap.appendChild(n);
   }
   $("profSignInBtn").style.display = signed? "none":"";
   $("profRefreshBtn").style.display = accounts.some(function(a){return !!a.token})? "":"none";
@@ -968,7 +928,6 @@ $("googleBtn").addEventListener("click",function(){
   if(fbCfg){ signInGoogle(); } else { $("setupDialog").showModal(); }
 });
 $("extraBtn").addEventListener("click",connectExtraDrive);
-$("signOutBtn").addEventListener("click",signOutAll);
 $("profileBtn").addEventListener("click",openProfile);
 $("profSignInBtn").addEventListener("click",function(){ $("profileDialog").close(); signInGoogle(); });
 $("profRefreshBtn").addEventListener("click",refreshQuotas);
@@ -1068,7 +1027,7 @@ function checkForUpdate(manual){
 }
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjQiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjYiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
       swReg=reg;
       reg.addEventListener("updatefound",function(){
         var nw=reg.installing; if(!nw) return;
@@ -1107,16 +1066,13 @@ function isStandalone(){
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone===true;
 }
 function refreshInstallUI(){
-  var btn=$("installBtn"), ios=$("iosHint"), done=$("installedHint"), sub=$("installSub");
+  var btn=$("installBtn"), done=$("installedHint");
   if(isStandalone()){
-    btn.style.display="none"; ios.style.display="none"; done.style.display="";
-    sub.textContent="DrivePool sedang berjalan sebagai aplikasi ter-install di perangkat ini.";
+    btn.style.display="none"; done.style.display="";
     return;
   }
   done.style.display="none";
-  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  ios.style.display = isIOS? "" : "none";
-  btn.textContent = deferredInstall? "⬇ Install aplikasi" : "⬇ Install aplikasi (menu browser ⋮ → Install)";
+  btn.textContent="⬇ Install aplikasi";
 }
 window.addEventListener("beforeinstallprompt",function(e){
   e.preventDefault(); deferredInstall=e; refreshInstallUI();
