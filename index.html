@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
-<meta name="app-version" content="1.4.6"/>
+<meta name="app-version" content="1.4.7"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -125,6 +125,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .modal-media{background:#000;display:grid;place-items:center;max-height:52dvh;overflow:hidden}
 .modal-media img,.modal-media video{width:100%;max-height:52dvh;object-fit:contain}
 .modal-media audio{width:90%;margin:28px 0}
+.modal-media iframe{width:100%;height:52dvh;border:0;background:#000}
 .note{font-size:12.5px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:11px 12px;margin-top:12px}
 .steps-ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--muted)}
 .steps-ol li{margin-bottom:7px}
@@ -285,7 +286,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <dialog id="setupDialog">
   <div class="sheet">
     <h3>Bantuan</h3>
-    <p style="font-size:14.5px;margin:6px 0 2px">Versi aplikasi (APK): <b id="appVersionText">1.4.6</b></p>
+    <p style="font-size:14.5px;margin:6px 0 2px">Versi aplikasi (APK): <b id="appVersionText">1.4.7</b></p>
     <button class="btn btn-ghost" type="button" style="margin-top:10px" onclick="document.getElementById('setupDialog').close()">Tutup</button>
   </div>
 </dialog>
@@ -326,7 +327,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <div class="toast" id="toast"></div>
 
 <script>
-var APP_VERSION="1.4.6"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var APP_VERSION="1.4.7"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
 var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
 var RESERVE_BYTES=1024*1024*1024; // cadangan 1 GB per akun: akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
@@ -582,9 +583,12 @@ function renderFiles(){
     if(f.cat==="foto" && (f.url||f.thumbUrl)) thumb='<img src="'+(f.url||f.thumbUrl)+'" alt="">';
     else if(f.cat==="video" && f.url) thumb='<video src="'+f.url+'" muted preload="metadata"></video>';
     else if(f.cat==="video" && f.thumbUrl) thumb='<img src="'+f.thumbUrl+'" alt="">';
+    else if((f.cat==="foto"||f.cat==="video") && f.driveId) thumb='<img class="pub-thumb" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.driveId)+'&sz=w400" alt="">';
     else thumb='<div class="icon">'+catIcon(f.cat)+'</div>';
     card.innerHTML='<div class="file-thumb">'+thumb+'<span class="badge">'+catLabel(f.cat)+'</span></div><div class="file-body"><b></b><span>'+fmt(f.size)+(acc? " • "+esc(acc.name):"")+'</span><div class="file-actions"><button class="btn btn-primary btn-small act-open" type="button">Buka</button><button class="btn btn-ghost btn-small act-del" type="button">Hapus</button></div></div>';
     card.querySelector("b").textContent=f.name;
+    var pt=card.querySelector(".pub-thumb");
+    if(pt) pt.addEventListener("error",function(){ var th=card.querySelector(".file-thumb"); if(th) th.innerHTML='<div class="icon">'+catIcon(f.cat)+'</div><span class="badge">'+catLabel(f.cat)+'</span>'; });
     card.querySelector(".act-open").addEventListener("click",function(){ openPreview(f); });
     card.querySelector(".file-thumb").addEventListener("click",function(){ openPreview(f); });
     card.querySelector(".act-del").addEventListener("click",function(){ deleteFile(f); });
@@ -630,8 +634,10 @@ function deleteFile(f){
    masih masuk. Ini dicoba saat aplikasi dibuka (semua akun yang
    dikenal) dan setiap kali file dibuka / diupload / dihapus.
    Membuka file TIDAK PERNAH membuka jendela login / pilih akun Google:
-   bila token senyap akun pemilik gagal, dicoba token akun yang sedang
-   masuk ke aplikasi dan tautan unduh Drive langsung (lihat openPreview). */
+   file dibuka lewat tautan Drive publik (izin "siapa saja yang memiliki
+   tautan dapat melihat"), lihat openPreview. Token senyap di sini hanya
+   dipakai untuk upload, hapus, kuota, thumbnail, dan mengatur izin
+   tautan file. */
 var gisPromise=null;
 function loadGis(){
   if(window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
@@ -698,7 +704,7 @@ function autoConnectAccounts(){
   accounts.slice().forEach(function(a){
     chain=chain.then(function(){ return ensureAccountToken(a,false).catch(function(){}); });
   });
-  chain.then(function(){ render(); loadThumbnails(); });
+  chain.then(function(){ render(); loadThumbnails(); shareExistingFiles(); });
 }
 function loadThumbnails(){
   var jobs=files.filter(function(f){ return f.driveId && !f.url && !f.thumbUrl && (f.cat==="foto"||f.cat==="video"); });
@@ -718,69 +724,73 @@ function loadThumbnails(){
 }
 
 /* ---------------- Preview ---------------- */
-function fillPreview(f,url){
+function fillPreview(f,url,embed){
   var media=$("modalMedia"); media.innerHTML="";
-  if(f.cat==="foto"){ var im=document.createElement("img"); im.src=url; im.alt=f.name; media.appendChild(im); }
+  if(embed){ var fr=document.createElement("iframe"); fr.src=url; fr.title=f.name; fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("allowfullscreen",""); media.appendChild(fr); }
+  else if(f.cat==="foto"){ var im=document.createElement("img"); im.src=url; im.alt=f.name; media.appendChild(im); }
   else if(f.cat==="video"){ var v=document.createElement("video"); v.src=url; v.controls=true; media.appendChild(v); }
   else if(f.cat==="musik"){ var au=document.createElement("audio"); au.src=url; au.controls=true; media.appendChild(au); }
   else { media.innerHTML='<div style="color:#fff;font-size:42px;padding:34px">'+catIcon(f.cat)+'</div>'; }
   $("modalName").textContent=f.name;
   var acc=getAccount(f.accountId);
   $("modalMeta").textContent=catLabel(f.cat)+" • "+fmt(f.size)+(acc? " • tersimpan di "+acc.name+" ("+acc.email+")":"");
-  var dl=$("modalDownload"); dl.href=url; dl.setAttribute("download",f.name);
+  var dl=$("modalDownload"); dl.href= f.driveId? driveDirectUrl(f) : url; dl.setAttribute("download",f.name);
   $("previewDialog").showModal();
 }
-function fetchDriveBlob(f,token){
-  return fetch("https://www.googleapis.com/drive/v3/files/"+f.driveId+"?alt=media",{headers:{Authorization:"Bearer "+token}})
-    .then(function(r){ if(!r.ok){ var e=new Error("drive"); e.status=r.status; throw e; } return r.blob(); });
+/* ---------------- Buka file lewat tautan Drive (tanpa login) ----------------
+   File yang diupload DrivePool diatur izinnya menjadi "siapa saja yang
+   memiliki tautan dapat melihat" (anyone with link, reader). Karena itu
+   file bisa DIBUKA / DIPUTAR langsung lewat tautan Drive publik — tanpa
+   token, tanpa sesi Google akun pemilik, dan TANPA jendela login:
+   - video        : pemutar pratinjau Drive (iframe /file/d/…/preview)
+   - foto & musik : tautan unduh langsung (uc?export=download)
+   Untuk file lama yang izin tautannya belum diatur, saat dibuka aplikasi
+   mencoba mengaturnya dulu memakai token SENYAP akun pemilik (bila
+   tersedia, maks. ±4 detik); apa pun hasilnya file tetap dibuka lewat
+   tautan di atas — membuka file tidak pernah memunculkan popup Google. */
+function drivePreviewUrl(f){ return "https://drive.google.com/file/d/"+encodeURIComponent(f.driveId)+"/preview"; }
+function driveDirectUrl(f){ return "https://drive.google.com/uc?export=download&id="+encodeURIComponent(f.driveId); }
+function setAnyoneReader(driveId,token){
+  // Atur izin file: siapa saja yang memiliki tautan bisa melihat (reader).
+  return fetch("https://www.googleapis.com/drive/v3/files/"+driveId+"/permissions",{
+    method:"POST",
+    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:JSON.stringify({type:"anyone",role:"reader"})
+  }).then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
-function openCandidates(owner){
-  // Urutan akun yang tokennya dicoba saat membuka file (semuanya senyap):
-  // 1) akun pemilik file, 2) akun yang sedang masuk ke aplikasi
-  //    (akun utama / email yang sama dengan pengguna Firebase saat ini),
-  // 3) akun Drive terhubung lain yang tokennya masih berlaku.
-  var list=[], seen={};
-  function push(a){ if(a && a.email && !seen[a.email.toLowerCase()]){ seen[a.email.toLowerCase()]=true; list.push(a); } }
-  push(owner);
-  if(currentUser && currentUser.email){
-    accounts.forEach(function(a){ if(a.email && a.email.toLowerCase()===String(currentUser.email).toLowerCase()) push(a); });
+function persistFileShared(f){
+  if(fbDb && currentUser && f.driveId){
+    fbDb.collection("users").doc(currentUser.uid).collection("files").doc(f.driveId).set({shared:true},{merge:true}).catch(function(){});
   }
-  accounts.forEach(function(a){ if(a.main) push(a); });
-  accounts.forEach(function(a){ push(a); });
-  return list;
+}
+function shareExistingFiles(){
+  // Untuk file lama: atur izin tautannya memakai token akun pemilik yang
+  // sedang tersedia (senyap), supaya file lama ikut bisa dibuka tanpa login.
+  files.forEach(function(f){
+    if(!f.driveId || f.shared) return;
+    var acc=getAccount(f.accountId);
+    if(!acc || !tokenValid(acc)) return;
+    setAnyoneReader(f.driveId,acc.token).then(function(ok){ if(ok){ f.shared=true; persistFileShared(f); } });
+  });
 }
 function openPreview(f){
   if(f.url){ fillPreview(f,f.url); return; }
   if(f.driveId){
+    var show=function(){
+      if(f.cat==="video") fillPreview(f,drivePreviewUrl(f),true);
+      else fillPreview(f,driveDirectUrl(f));
+    };
+    if(f.shared){ show(); return; }
+    // File lama: coba atur izin tautannya dulu dengan token senyap akun
+    // pemilik — tidak pernah membuka jendela login Google.
     var acc=getAccount(f.accountId);
-    if(!acc){ toast("File tidak tersedia."); return; }
-    // Buka file TANPA jendela login Google sama sekali:
-    // token pemilik file diminta senyap di latar; kalau gagal, dicoba
-    // token akun yang sedang masuk ke aplikasi, lalu token akun lain
-    // yang terhubung, dan terakhir tautan unduh Drive langsung — sesi
-    // Google yang sudah masuk di perangkat dipakai browser untuk
-    // memutar file dari tautan itu. Tidak ada popup / pilih akun.
+    if(!acc){ show(); return; }
     toast("Membuka file…");
-    var candidates=openCandidates(acc);
-    function tryCandidate(i){
-      if(i>=candidates.length){
-        var direct="https://drive.google.com/uc?export=download&id="+encodeURIComponent(f.driveId);
-        fillPreview(f,direct);
-        return;
-      }
-      var cand=candidates[i];
-      ensureAccountToken(cand).then(function(token){
-        return fetchDriveBlob(f,token).catch(function(err){
-          if(err && err.status===401){ // token ditolak — minta token senyap baru, coba sekali lagi
-            cand.token=null; cand.tokenExp=0;
-            return ensureAccountToken(cand).then(function(t2){ return fetchDriveBlob(f,t2); });
-          }
-          throw err;
-        });
-      }).then(function(b){ f.url=URL.createObjectURL(b); fillPreview(f,f.url); })
-      .catch(function(){ tryCandidate(i+1); });
-    }
-    tryCandidate(0);
+    var attempt=ensureAccountToken(acc).then(function(tok){ return setAnyoneReader(f.driveId,tok); })
+      .then(function(ok){ if(ok){ f.shared=true; persistFileShared(f); } })
+      .catch(function(){});
+    var timeout=new Promise(function(res){ setTimeout(res,4000); });
+    Promise.race([attempt,timeout]).then(show);
     return;
   }
   toast("File tidak tersedia.");
@@ -863,17 +873,23 @@ function uploadToDrive(acc,file,onProgress){
         .then(function(){ return meta; });
     })
     .then(function(meta){
-      var entry={id:seq++, name:file.name, size:file.size, mime:file.type, cat:catOf(file.name,file.type), url:null, accountId:acc.id, date:Date.now(), driveId:meta.id};
-      files.push(entry);
-      if(acc.usedBytes!=null) acc.usedBytes+=file.size; // sisa kuota langsung berkurang sesuai ukuran file
-      if(entry.cat==="foto"||entry.cat==="video") entry.url=URL.createObjectURL(file);
-      if(fbDb && currentUser){
-        fbDb.collection("users").doc(currentUser.uid).collection("files").doc(meta.id).set({
-          name:entry.name, size:entry.size, mime:entry.mime||"", cat:entry.cat, accountId:acc.id, accountEmail:acc.email, date:entry.date
-        }).catch(function(){});
-        persistAccount(acc);
-      }
-      return entry;
+      // Segera setelah file naik, atur izinnya menjadi "siapa saja yang
+      // memiliki tautan dapat melihat" (anyone with link, reader) — supaya
+      // file bisa dibuka/diputar langsung lewat tautan Drive tanpa login
+      // akun pemilik. Gagal mengatur izin tidak menggagalkan upload.
+      return setAnyoneReader(meta.id,acc.token).then(function(shared){
+        var entry={id:seq++, name:file.name, size:file.size, mime:file.type, cat:catOf(file.name,file.type), url:null, accountId:acc.id, date:Date.now(), driveId:meta.id, shared:!!shared};
+        files.push(entry);
+        if(acc.usedBytes!=null) acc.usedBytes+=file.size; // sisa kuota langsung berkurang sesuai ukuran file
+        if(entry.cat==="foto"||entry.cat==="video") entry.url=URL.createObjectURL(file);
+        if(fbDb && currentUser){
+          fbDb.collection("users").doc(currentUser.uid).collection("files").doc(meta.id).set({
+            name:entry.name, size:entry.size, mime:entry.mime||"", cat:entry.cat, accountId:acc.id, accountEmail:acc.email, date:entry.date, shared:entry.shared
+          }).catch(function(){});
+          persistAccount(acc);
+        }
+        return entry;
+      });
     });
 }
 
@@ -1020,7 +1036,7 @@ function loadFirestoreFiles(attempt){
           acc={id:d.accountId, name:d.accountEmail||"Akun Drive", email:d.accountEmail||"", quotaBytes:15*1024*1024*1024, usedBytes:null, color:COLORS[accounts.length%COLORS.length], token:null, photo:null, main:false};
           accounts.push(acc);
         }
-        files.push({id:seq++, name:d.name, size:d.size||0, mime:d.mime||"", cat:d.cat||catOf(d.name,d.mime), url:null, accountId:acc.id, date:d.date||Date.now(), driveId:doc.id});
+        files.push({id:seq++, name:d.name, size:d.size||0, mime:d.mime||"", cat:d.cat||catOf(d.name,d.mime), url:null, accountId:acc.id, date:d.date||Date.now(), driveId:doc.id, shared:!!d.shared});
       });
     }).catch(function(err){ fsErr=fsErr||err; })
     .then(function(){
@@ -1140,6 +1156,8 @@ $("profSignInBtn").addEventListener("click",function(){ $("profileDialog").close
 $("profRefreshBtn").addEventListener("click",refreshQuotas);
 $("profSignOutBtn").addEventListener("click",function(){ $("profileDialog").close(); signOutAll(); });
 $("upClose").addEventListener("click",function(){ upHide(); });
+// Dialog pratinjau ditutup → kosongkan pemutarnya supaya video/musik berhenti
+$("previewDialog").addEventListener("close",function(){ $("modalMedia").innerHTML=""; });
 
 $("strategy").addEventListener("change",function(){ toast("Strategi penempatan diperbarui."); });
 
@@ -1242,7 +1260,7 @@ function checkForUpdate(manual){
 }
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjkiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjEwIjsKdmFyIFNIRUxMID0gWyIuLi9pbmRleC5odG1sIiwgIi4vbWFuaWZlc3Qud2VibWFuaWZlc3QiLCAiLi9pY29uLTE5Mi5wbmciLCAiLi9pY29uLTUxMi5wbmciXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyByZXR1cm4gYy5hZGRBbGwoU0hFTEwpOyB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8vIEhhbGFtYW4gbWVtaW50YSB2ZXJzaSBiYXJ1IGluaSBsYW5nc3VuZyBha3RpZiAodXBkYXRlIGxpdmUgdGFucGEgbWVudW5nZ3UgYXBsaWthc2kgZGl0dXR1cCkKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJtZXNzYWdlIiwgZnVuY3Rpb24gKGUpIHsKICBpZiAoZS5kYXRhICYmIGUuZGF0YS50eXBlID09PSAiU0tJUF9XQUlUSU5HIikgeyBzZWxmLnNraXBXYWl0aW5nKCk7IH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICB2YXIgdXJsID0gbmV3IFVSTChlLnJlcXVlc3QudXJsKTsKICAvLyBKYW5nYW4gY2FjaGUgQVBJIEdvb2dsZSAvIEZpcmViYXNlIOKAlCBzZWxhbHUgamFyaW5nYW4gbGFuZ3N1bmcKICBpZiAodXJsLmhvc3RuYW1lLmluZGV4T2YoImdvb2dsZWFwaXMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJnc3RhdGljLmNvbSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImFjY291bnRzLmdvb2dsZS5jb20iKSA+IC0xKSB7CiAgICByZXR1cm47CiAgfQogIC8vIFBlbWVyaWtzYWFuIHZlcnNpIGRhcmkgaGFsYW1hbiBtZW1ha2FpIGNhY2hlOiJuby1zdG9yZSIg4oCUIGhvcm1hdGksIHNlbGFsdSBqYXJpbmdhbgogIGlmIChlLnJlcXVlc3QuY2FjaGUgPT09ICJuby1zdG9yZSIgfHwgZS5yZXF1ZXN0LmNhY2hlID09PSAicmVsb2FkIikgewogICAgZS5yZXNwb25kV2l0aChmZXRjaChlLnJlcXVlc3QpKTsKICAgIHJldHVybjsKICB9CiAgaWYgKGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHIpIHsKICAgICAgICB2YXIgY29weSA9IHIuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dCgiLi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcjsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi9pbmRleC5odG1sIik7IH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICAvLyBTdGFsZS13aGlsZS1yZXZhbGlkYXRlIHVudHVrIGFzZXQgYXBsaWthc2kgKGlrb24sIG1hbmlmZXN0LCBmb250IGxva2FsLCBkbGwuKQogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHIpIHsKICAgICAgICBpZiAociAmJiByLnN0YXR1cyA9PT0gMjAwICYmIGUucmVxdWVzdC5tZXRob2QgPT09ICJHRVQiKSB7CiAgICAgICAgICB2YXIgY29weSA9IHIuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcjsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK").then(function(reg){
       swReg=reg;
       reg.addEventListener("updatefound",function(){
         var nw=reg.installing; if(!nw) return;
