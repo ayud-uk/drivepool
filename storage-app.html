@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#0E7C6B"/>
+<meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="DrivePool"/>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADQklEQVR4nO3dwW0jNxiA0XXg86bQTQmbU1pILWknNaSDPQgwhGw+R5ZHJEd872rAQ5GffhljS375+v3bF/gvv8xeAOsSB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQXmcv4AD//PFnfenX338buZIn83LS/0j9ThBFKB91vjjuyOKaRG53pjg+mcU1idziHHEcmMW1TyZyy6pOXeEJ4nhQGRcfPbzPLOZ0oawex0PLuLjxzI5ayYkSWTqOAWVcvHNgj1vD+pWsexNsWBnvXOuhaxj5AO+z6OSYsnHXT+WRC1h2hKw4OWY9pd6uO3gBy46Q5SbHsjv1aAvOj7Umx7ZlfFnysa8Vx+ZW62OhOFbYmumzfYVNeLNQHNNdytDHm1XimL4j103o42KVOPiXFfpYIo7pG/HzqJg+PFawRBxzVQfT+5j+nNk9jvcLmN7HXFvHsf7Zzx0e8+OY9fhvLGP9gB5nfhzrm9vHxOGxaRwfPe8958eOcdx30hv2sV0cG57x3faK45NlzApr1o8dG8VxyNFuNXg2iuMo+/SxSxzHnugmfUyOY8yr6SZnebiZcZy6jB2CmxbHqcsY8M1XMCeOJyhj2CUmmhDH9D9TOKMpmzY6jhXeG33SC43vY2gcz1fG4MsN7uMZPk3wZ8d+5s62r4PjJse2W3yskdu4yx1S7iAO0qA4vKYcaNhmmhwkcZDEQRIHSRwkcZAGxfHcv9oebNhmmhwkcZDcIT0fd0iZTxwkcZDEQRIHSRwkcZDEQRIHSRyk53xT0y3c0f9fJgdJHCRxkMRBEgdJHCRxkMRBEgfp5ev3b7PXwKJMDpI4SOIgiYMkDpI4SOIgiYMkDtLr619/z14DizI5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYP0A9Iot44vf+r1AAAAAElFTkSuQmCC"/>
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADhklEQVR4nO3cwXHbRhiAUTqjs1OoU4JzcguuJe2kBnfgA2diWYlkhR+I/UG8d9WMuNr9sAuRA374+PnTBW712+oBcGwCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASJ5WD2Bj3758feOnv//5x24jOYkPHz9/Wj2G6u1oXiOmTRw7oNvSeU5G0VED6uk8J6ObHS+gbdN5bpOM3jO8R+r1YAHdr56r25a2jOroMR0poHvXc/X+FXWMXg4U0D71XP1yLYcfo3s6RkB71nP12kJO2wWXO0BA+9dz9WIV50Q8yvSPMlbV8+Kllwxj4d/+fqMDWj6D1wEMiXimuUfY/LnbzeSzbPQOxNXka2loQJOnbImxEzIxoFGTNef4GDUt/5gY0BzXejT0hnEBzZmj591o6DXjAuKXRjUkoP/27y1nziY0yqyAhlxbr7Uyp6EhE3WZFtAEb1cyp6EhBPST9/QxpKEhm5CAfhhSxrEMCmjIJfUeQ1KbMGODAlrr/zYxpKHlBHS53FqDhi4CuuigOXtAsZ7l8S2/DTp1QJss//KG1jp1QFs5c0PnDWjbVT9tQycN6LTrvbkRAX378nXUg6ejfu1w6wPa+f+Iuy7zCRtaHNAj1bPbS4yyMqDl72Hcyc4NrZ3GZQF51HxDCxtafw+0j53reeBYX1gT0OPd+ix/0VWb0IJn48fe+qz6brIN7X+pnOUI4072DmjstfsY9p9eOxCJgEh2Dcj5tYOdJ9kORCIgEgGRCIhEQCQCItk1oPN8Rr3QzpNsByIREIl3oh+Nd6I5EgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5Gn1AAbxUd0N7EAkAiIREImASAREIiASAZEIiERAJAIiWfAtrTwSOxCJgEgERCIgEgGRCIhEQCQCIhEQydPTX3+vHgMHZgciERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMl3hGHCdJ83KqoAAAAASUVORK5CYII="/>
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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"/>
+<title>DrivePool — Storage App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7F5; --surface:#FFFFFF; --surface2:#EDF3F0; --ink:#10221D; --muted:#5A6D66; --line:#DCE6E1;
+  --primary:#0E7C6B; --primary-dark:#0A5C4F; --navy:#12324A; --gold:#D9A441; --gold-soft:#FEF3D8;
+  --danger:#C0392B; --backdrop:#C9DAD3;
+  --shadow:0 6px 20px rgba(16,34,29,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1411; --surface:#15211D; --surface2:#1B2B26; --ink:#EAF4F0; --muted:#9AB0A7; --line:#243A33; --gold-soft:#2A2416; --backdrop:#05080A; --shadow:0 6px 20px rgba(0,0,0,.3); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-bottom:120px}
+select,input,.drop,.card{scroll-margin-bottom:120px}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--backdrop);color:var(--ink);line-height:1.5}
+button,input,select{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+svg{display:block}
+.phone{max-width:520px;margin:0 auto;background:var(--bg);min-height:100dvh;position:relative;padding-bottom:104px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(10,25,20,.18)}
+/* ---------- App bar ---------- */
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--primary);display:grid;place-items:center;flex:0 0 auto}
+.appbar .t{flex:1;min-width:0}
+.appbar .t b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.15}
+.appbar .t span{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;overflow:hidden}
+.iconbtn img{width:100%;height:100%;object-fit:cover}
+main{padding:10px 16px 0;display:flex;flex-direction:column;gap:12px}
+/* ---------- Storage card ---------- */
+.storage-card{background:var(--navy);color:#fff;border-radius:24px;padding:15px 18px;display:flex;gap:18px;align-items:center;box-shadow:var(--shadow)}
+.ringwrap{position:relative;width:118px;height:118px;flex:0 0 auto}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-center b{font-size:21px;line-height:1}
+.ring-center span{font-size:11px;opacity:.75;font-weight:600}
+.storage-info{flex:1;min-width:0}
+.storage-info .lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;opacity:.75;text-transform:uppercase}
+.storage-info .total{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 8px}
+.minirow{display:flex;gap:14px;font-size:12.5px;flex-wrap:wrap}
+.minirow i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.legend{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:12px;opacity:.85}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+/* ---------- Cards & buttons ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
+.card h2{font-size:16.5px;margin:0 0 4px;letter-spacing:-.01em}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-size:15px}
+.btn-primary{background:var(--primary);color:#fff;width:100%}
+.btn-primary:active{background:var(--primary-dark)}
+.btn-google{background:#fff;color:#1F1F1F;border:1px solid #DADCE0;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn-google .g{font-weight:800;font-size:19px;line-height:1;color:#4285F4}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);width:100%}
+.btn-small{padding:8px 14px;font-size:13.5px;min-height:40px;width:auto}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.statusline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:#B9C6C0;flex:0 0 auto}
+.dot.on{background:#2FA84F}
+/* ---------- Accounts ---------- */
+.account{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 auto;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.account-meta{flex:1;min-width:0}
+.account-meta b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-meta span{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:7px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:7px}
+.meter i{display:block;height:100%}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+/* ---------- Upload & files ---------- */
+.drop{border:2px dashed #9FC8BE;border-radius:18px;padding:20px 14px;text-align:center;background:color-mix(in srgb, var(--primary) 6%, var(--surface));cursor:pointer}
+.drop strong{font-size:15.5px;display:block}
+.drop p{color:var(--muted);margin:4px 0 0;font-size:13px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0}
+input[type="text"],input[type="email"],input[type="search"],select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;border-radius:999px;font-weight:700;cursor:pointer;min-height:38px;font-size:13.5px}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.file{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.file-thumb{height:104px;background:var(--surface2);display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer}
+.file-thumb img,.file-thumb video{width:100%;height:100%;object-fit:cover}
+.file-thumb .icon{font-size:30px}
+.badge{position:absolute;top:7px;left:7px;background:rgba(10,20,17,.82);color:#fff;font-size:10.5px;font-weight:800;padding:4px 7px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.file-body{padding:10px}
+.file-body b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-body span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-actions{display:flex;gap:6px;margin-top:8px}
+.file-actions button{flex:1}
+/* ---------- Calculator ---------- */
+.calc-out{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.calc-out b{font-size:30px;letter-spacing:-.02em}
+.calc-out span{color:var(--muted);font-size:13px}
+input[type="range"]{width:100%;accent-color:var(--primary);min-height:44px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+/* ---------- Bottom nav & FAB ---------- */
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
+.bottomnav button{background:none;border:0;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;padding:4px 0;min-height:48px}
+.bottomnav button.active{color:var(--primary)}
+.fab{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 260px + 16px));width:58px;height:58px;border-radius:19px;background:var(--primary);color:#fff;border:0;font-size:28px;font-weight:600;cursor:pointer;box-shadow:0 12px 26px rgba(14,124,107,.4);display:grid;place-items:center;z-index:31;line-height:1}
+/* ---------- Dialogs & toast ---------- */
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);max-width:520px;width:calc(100% - 28px);padding:0;overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sheet{padding:18px;max-height:78dvh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.modal-media{background:#000;display:grid;place-items:center;max-height:52dvh;overflow:hidden}
+.modal-media img,.modal-media video{width:100%;max-height:52dvh;object-fit:contain}
+.modal-media audio{width:90%;margin:28px 0}
+.note{font-size:12.5px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:11px 12px;margin-top:12px}
+.steps-ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--muted)}
+.steps-ol li{margin-bottom:7px}
+.steps-ol b{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));background:#10221D;color:#fff;padding:12px 16px;border-radius:999px;font-weight:700;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:60;max-width:92vw;text-align:center}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
+@media(min-width:560px){ .filegrid{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- APP BAR -->
+  <header class="appbar">
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.75 3.75 0 0 1 17.5 18H7Z" fill="#fff"/><path d="M12 12v5M9.8 14.8 12 12.6l2.2 2.2" stroke="#0E7C6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="t"><b>DrivePool</b><span id="barSub">Penyimpanan Drive gabungan</span></div>
+    <button class="iconbtn" id="profileBtn" type="button" aria-label="Pengaturan Firebase & bantuan">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- STORAGE RING -->
+    <section class="storage-card" aria-label="Ringkasan penyimpanan">
+      <div class="ringwrap">
+        <svg width="118" height="118" viewBox="0 0 118 118">
+          <circle cx="59" cy="59" r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/>
+          <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="#3ED6B4" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
+        </svg>
+        <div class="ring-center"><b id="ringPct">0%</b><span>terpakai</span></div>
+      </div>
+      <div class="storage-info">
+        <div class="lbl">Penyimpanan gabungan</div>
+        <div class="total" id="statTotal">0 GB</div>
+        <div class="minirow">
+          <span><i style="background:#3ED6B4"></i>Terpakai <b id="statUsed">0 MB</b></span>
+          <span><i style="background:#D9A441"></i>Sisa <b id="statFree">0 GB</b></span>
+        </div>
+        <div class="legend" id="legend"><span>Belum ada akun terhubung</span></div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="card" id="connectCard">
+      <h2 id="connectTitle">Masuk & hubungkan Drive</h2>
+      <p class="sub" id="connectSub">Satu ketukan: login pakai akun Google kamu, Drive langsung terhubung. Penyimpanan tiap pengguna terpisah — file kamu hanya bisa dibuka oleh akun kamu.</p>
+      <button class="btn btn-google" id="googleBtn" type="button"><span class="g">G</span> Masuk dengan Google</button>
+      <button class="btn btn-ghost" id="extraBtn" type="button" style="margin-top:10px;display:none">+ Hubungkan akun Drive lain</button>
+      <button class="btn btn-ghost" id="signOutBtn" type="button" style="margin-top:10px;display:none">Keluar dari akun</button>
+      <div class="statusline"><span class="dot" id="modeDot"></span><span id="modeText">Belum masuk. Ketuk tombol di atas untuk mulai.</span></div>
+    </section>
+
+    <!-- INSTALL (PWA) -->
+    <section class="card" id="installCard">
+      <h2>Install DrivePool di HP</h2>
+      <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
+      <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
+      <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
+      <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="card" id="akun">
+      <h2>Akun Drive terhubung</h2>
+      <p class="sub">Setiap akun menambah kuota ke kolam yang sama. File baru otomatis masuk ke akun yang paling lega.</p>
+      <div id="accountList"></div>
+      <div id="accountEmpty" class="empty">Belum ada akun terhubung.<br>Ketuk “Masuk dengan Google” di atas.</div>
+      <label for="strategy" style="margin-top:8px">Strategi penempatan file baru</label>
+      <select id="strategy">
+        <option value="balanced">Seimbang otomatis — ke akun paling lega</option>
+        <option value="fill">Isi berurutan — penuhkan akun pertama dulu</option>
+      </select>
+    </section>
+
+    <!-- UPLOAD + FILES -->
+    <section class="card" id="file">
+      <h2>File saya</h2>
+      <p class="sub">Foto, video, musik, PDF, ZIP — semua diterima dan tampil dalam satu galeri.</p>
+      <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Pilih file untuk diupload">
+        <strong>+ Upload file</strong>
+        <p>Tarik &amp; letakkan di sini, atau ketuk untuk memilih</p>
+      </div>
+      <input type="file" id="fileInput" multiple hidden>
+      <div class="searchrow" style="margin-top:14px">
+        <input type="search" id="searchInput" placeholder="Cari nama file…">
+        <select id="sortSelect" style="width:auto;min-width:132px">
+          <option value="new">Terbaru</option>
+          <option value="big">Terbesar</option>
+          <option value="name">Nama A–Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all" type="button">Semua</button>
+        <button class="chip" data-cat="foto" type="button">Foto</button>
+        <button class="chip" data-cat="video" type="button">Video</button>
+        <button class="chip" data-cat="musik" type="button">Musik</button>
+        <button class="chip" data-cat="dokumen" type="button">Dokumen</button>
+        <button class="chip" data-cat="lainnya" type="button">Lainnya</button>
+      </div>
+      <div id="fileGrid" class="filegrid"></div>
+      <div id="fileEmpty" class="empty">Belum ada file di sini.<br>Upload file pertamamu lewat tombol +.</div>
+    </section>
+
+    <footer>DrivePool — foto, video, musik &amp; dokumen dari banyak akun Drive, dalam satu aplikasi.</footer>
+  </main>
+
+  <!-- FAB -->
+  <button class="fab" id="fabBtn" type="button" aria-label="Upload file">+</button>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottomnav" aria-label="Navigasi utama">
+    <button type="button" class="active" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</button>
+    <button type="button" data-nav="files"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>File</button>
+    <button type="button" data-nav="accounts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>Akun</button>
+    <button type="button" data-nav="help"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg>Bantuan</button>
+  </nav>
+</div>
+
+<!-- SETUP / HELP DIALOG -->
+<dialog id="setupDialog">
+  <div class="sheet">
+    <h3>Login Google &amp; Drive sudah aktif</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0">Aplikasi ini sudah terhubung ke proyek Firebase <b style="color:var(--ink)">DrivePool</b> dan <b style="color:var(--ink)">Google Drive API</b>. Tidak ada formulir yang perlu diisi — cukup ketuk “Masuk dengan Google” dan pilih akun Google yang tersimpan di perangkatmu.</p>
+    <ol class="steps-ol">
+      <li><b>Masuk dengan Google</b> — login resmi Google (Firebase Authentication). Pemilih akun Google muncul otomatis, jadi akun yang sudah tersimpan di HP/browser tinggal dipilih. Data login &amp; daftar file tersimpan di <b>Firestore</b>, terpisah per pengguna.</li>
+      <li><b>Drive langsung terhubung</b> — izin Drive diminta sekali saat login, kuota asli akunmu terbaca otomatis dari Google.</li>
+      <li><b>Akun tambahan</b> — tombol “Hubungkan akun Drive lain” memakai OAuth resmi Google, jadi tiap akun menambah kuota aslinya ke kolam yang sama.</li>
+      <li><b>Install di HP</b> — DrivePool adalah PWA: ketuk “Install aplikasi” di Beranda (Android/Chrome) atau Bagikan → “Tambahkan ke Layar Utama” (iPhone/Safari).</li>
+    </ol>
+    <div class="note">Token akses Drive tidak disimpan di perangkat; kalau aplikasi ditutup, akun tambahan mungkin perlu dihubungkan ulang sekali. File &amp; catatan di Firestore tetap aman di akunmu.</div>
+    <button class="btn btn-ghost" type="button" style="margin-top:10px" onclick="document.getElementById('setupDialog').close()">Tutup</button>
+  </div>
+</dialog>
+
+<!-- PREVIEW DIALOG -->
+<dialog id="previewDialog">
+  <div class="modal-media" id="modalMedia"></div>
+  <div class="sheet">
+    <h3 id="modalName">File</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 12px" id="modalMeta"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-small" id="modalDownload" href="#" download>Download</a>
+      <button class="btn btn-ghost btn-small" type="button" onclick="document.getElementById('previewDialog').close()">Tutup</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
+var DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
+var accounts=[]; // {id,name,email,quotaBytes,color,token,photo,main}
+var files=[];    // {id,name,size,mime,cat,url,accountId,date,driveId}
+var activeCat="all";
+var seq=1;
+var fbCfg={            // Konfigurasi proyek Firebase "DrivePool" (drivepool-8aa03) — ditanam di aplikasi
+  apiKey:"AIzaSyAzj0DZq5X7ul39shfM_INvaLUgbUjyAOs",
+  authDomain:"drivepool-8aa03.firebaseapp.com",
+  projectId:"drivepool-8aa03",
+  storageBucket:"drivepool-8aa03.firebasestorage.app",
+  messagingSenderId:"1039418127996",
+  appId:"1:1039418127996:web:24314ef654eacbc6ff3bf9",
+  clientId:"1039418127996-4o0a2l61dq6lmcqvbp6ejv36gkb8dmjq.apps.googleusercontent.com"
+};
+var fbReady=false, fbAuth=null, fbDb=null, currentUser=null;
+
+function $(id){return document.getElementById(id)}
+function fmt(bytes){
+  if(!bytes||bytes<=0) return "0 MB";
+  var u=["B","KB","MB","GB","TB"]; var i=Math.floor(Math.log(bytes)/Math.log(1024)); i=Math.min(i,u.length-1);
+  var v=bytes/Math.pow(1024,i); return (v>=100?Math.round(v):v.toFixed(1).replace(/\.0$/,""))+" "+u[i];
+}
+var toastTimer=null;
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.style.display="none"},3200); }
+function accountUsed(id){ var s=0; files.forEach(function(f){ if(f.accountId===id) s+=f.size; }); return s; }
+function totalQuotaBytes(){ var s=0; accounts.forEach(function(a){ s+=a.quotaBytes; }); return s; }
+function totalUsedBytes(){ var s=0; files.forEach(function(f){ s+=f.size; }); return s; }
+function catOf(name,mime){
+  var m=(mime||"").toLowerCase(); var n=(name||"").toLowerCase();
+  if(m.indexOf("image/")===0) return "foto";
+  if(m.indexOf("video/")===0) return "video";
+  if(m.indexOf("audio/")===0) return "musik";
+  if(m.indexOf("pdf")>-1||m.indexOf("document")>-1||m.indexOf("text")>-1||/\.(doc|docx|xls|xlsx|ppt|pptx|txt|csv)$/.test(n)) return "dokumen";
+  return "lainnya";
+}
+function catLabel(c){ return {foto:"Foto",video:"Video",musik:"Musik",dokumen:"Dokumen",lainnya:"Lainnya"}[c]||"Lainnya"; }
+function catIcon(c){ return {foto:"🖼️",video:"🎬",musik:"🎵",dokumen:"📄",lainnya:"📦"}[c]||"📦"; }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+
+function pickAccount(size){
+  if(!accounts.length) return null;
+  var strat=$("strategy").value;
+  // Upload asli hanya ke akun yang sedang terhubung (punya token Google aktif)
+  var candidates=accounts.filter(function(a){ return a.token && a.quotaBytes - accountUsed(a.id) >= size; });
+  if(!candidates.length) return null;
+  if(strat==="fill") return candidates[0];
+  candidates.sort(function(x,y){ return (accountUsed(x.id)/x.quotaBytes) - (accountUsed(y.id)/y.quotaBytes); });
+  return candidates[0];
+}
+function getAccount(id){ for(var i=0;i<accounts.length;i++) if(accounts[i].id===id) return accounts[i]; return null; }
+
+/* ---------------- Render ---------------- */
+function render(){
+  var tq=totalQuotaBytes(), tu=totalUsedBytes();
+  $("statTotal").textContent = accounts.length? fmt(tq) : "0 GB";
+  $("statUsed").textContent = fmt(tu);
+  $("statFree").textContent = accounts.length? fmt(Math.max(0,tq-tu)) : "0 GB";
+  var pct = tq? Math.min(100, tu/tq*100) : 0;
+  $("ringPct").textContent = (Math.round(pct*10)/10)+"%";
+  $("ringFg").style.strokeDashoffset = (314.2*(1-pct/100)).toFixed(1);
+  var leg=$("legend");
+  if(!accounts.length){ leg.innerHTML="<span>Belum ada akun terhubung</span>"; }
+  else{
+    leg.innerHTML="";
+    accounts.forEach(function(a){
+      var s=document.createElement("span");
+      s.innerHTML='<i style="background:'+a.color+'"></i>'+esc(a.name)+" — "+fmt(accountUsed(a.id))+" / "+fmt(a.quotaBytes);
+      leg.appendChild(s);
+    });
+  }
+  var list=$("accountList"); list.innerHTML="";
+  $("accountEmpty").style.display = accounts.length? "none":"block";
+  accounts.forEach(function(a){
+    var used=accountUsed(a.id); var pctA=a.quotaBytes? Math.min(100,used/a.quotaBytes*100):0;
+    var div=document.createElement("div"); div.className="account";
+    var av = a.photo? '<img src="'+esc(a.photo)+'" alt="">' : esc(a.name.trim().charAt(0).toUpperCase()||"G");
+    div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+a.color+'"></i></div><span>'+fmt(used)+' terpakai • sisa '+fmt(a.quotaBytes-used)+'</span></div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
+    div.querySelector("b").textContent=a.name;
+    div.querySelectorAll("span")[0].textContent=a.email+" • "+fmt(a.quotaBytes);
+    div.querySelector("button").addEventListener("click",function(){ disconnectAccount(a); });
+    list.appendChild(div);
+  });
+  // connect card state
+  var signed = !!currentUser;
+  $("modeDot").className = "dot"+(signed?" on":"");
+  if(currentUser){
+    $("connectTitle").textContent="Halo, "+(currentUser.displayName||"Pengguna");
+    $("connectSub").textContent="Kamu masuk sebagai "+currentUser.email+". File tersimpan di Drive kamu dan tercatat di database Firebase milik akunmu — tidak tercampur dengan pengguna lain.";
+    $("modeText").textContent="Mode online: Firebase + Google Drive aktif.";
+    $("googleBtn").style.display="none"; $("extraBtn").style.display=""; $("signOutBtn").style.display="";
+    $("barSub").textContent=currentUser.email;
+  } else {
+    $("connectTitle").textContent="Masuk & hubungkan Drive";
+    $("connectSub").textContent="Satu ketukan: login pakai akun Google kamu, Drive langsung terhubung. Penyimpanan tiap pengguna terpisah — file kamu hanya bisa dibuka oleh akun kamu.";
+    $("modeText").textContent="Firebase DrivePool aktif. Ketuk tombol di atas untuk masuk.";
+    $("googleBtn").style.display=""; $("extraBtn").style.display="none"; $("signOutBtn").style.display="none";
+    $("barSub").textContent="Penyimpanan Drive gabungan";
+  }
+  renderFiles();
+}
+
+function renderFiles(){
+  var q=$("searchInput").value.trim().toLowerCase();
+  var sort=$("sortSelect").value;
+  var view=files.filter(function(f){
+    if(activeCat!=="all" && f.cat!==activeCat) return false;
+    if(q && f.name.toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  view.sort(function(a,b){
+    if(sort==="big") return b.size-a.size;
+    if(sort==="name") return a.name.localeCompare(b.name);
+    return b.date-a.date;
+  });
+  var grid=$("fileGrid"); grid.innerHTML="";
+  $("fileEmpty").style.display = view.length? "none":"block";
+  view.forEach(function(f){
+    var acc=getAccount(f.accountId);
+    var card=document.createElement("div"); card.className="file";
+    var thumb="";
+    if(f.cat==="foto" && f.url) thumb='<img src="'+f.url+'" alt="">';
+    else if(f.cat==="video" && f.url) thumb='<video src="'+f.url+'" muted preload="metadata"></video>';
+    else thumb='<div class="icon">'+catIcon(f.cat)+'</div>';
+    card.innerHTML='<div class="file-thumb">'+thumb+'<span class="badge">'+catLabel(f.cat)+'</span></div><div class="file-body"><b></b><span>'+fmt(f.size)+(acc? " • "+esc(acc.name):"")+'</span><div class="file-actions"><button class="btn btn-primary btn-small act-open" type="button">Buka</button><button class="btn btn-ghost btn-small act-del" type="button">Hapus</button></div></div>';
+    card.querySelector("b").textContent=f.name;
+    card.querySelector(".act-open").addEventListener("click",function(){ openPreview(f); });
+    card.querySelector(".file-thumb").addEventListener("click",function(){ openPreview(f); });
+    card.querySelector(".act-del").addEventListener("click",function(){ deleteFile(f); });
+    grid.appendChild(card);
+  });
+}
+
+function disconnectAccount(a){
+  files=files.filter(function(f){ if(f.accountId===a.id){ if(f.url) URL.revokeObjectURL(f.url); return false; } return true; });
+  accounts=accounts.filter(function(x){return x.id!==a.id});
+  if(a.main && fbAuth){ fbAuth.signOut(); currentUser=null; }
+  toast("Akun "+a.name+" diputuskan dari aplikasi ini.");
+  render();
+}
+
+function deleteFile(f){
+  if(f.driveId){
+    var acc=getAccount(f.accountId);
+    if(acc && acc.token){
+      fetch("https://www.googleapis.com/drive/v3/files/"+f.driveId,{method:"DELETE",headers:{Authorization:"Bearer "+acc.token}}).catch(function(){});
+    }
+    if(fbDb && currentUser){
+      fbDb.collection("users").doc(currentUser.uid).collection("files").doc(f.driveId).delete().catch(function(){});
+    }
+  }
+  if(f.url) URL.revokeObjectURL(f.url);
+  files=files.filter(function(x){return x.id!==f.id});
+  toast("File dihapus."); render();
+}
+
+/* ---------------- Preview ---------------- */
+function fillPreview(f,url){
+  var media=$("modalMedia"); media.innerHTML="";
+  if(f.cat==="foto"){ var im=document.createElement("img"); im.src=url; im.alt=f.name; media.appendChild(im); }
+  else if(f.cat==="video"){ var v=document.createElement("video"); v.src=url; v.controls=true; media.appendChild(v); }
+  else if(f.cat==="musik"){ var au=document.createElement("audio"); au.src=url; au.controls=true; media.appendChild(au); }
+  else { media.innerHTML='<div style="color:#fff;font-size:42px;padding:34px">'+catIcon(f.cat)+'</div>'; }
+  $("modalName").textContent=f.name;
+  var acc=getAccount(f.accountId);
+  $("modalMeta").textContent=catLabel(f.cat)+" • "+fmt(f.size)+(acc? " • tersimpan di "+acc.name+" ("+acc.email+")":"");
+  var dl=$("modalDownload"); dl.href=url; dl.setAttribute("download",f.name);
+  $("previewDialog").showModal();
+}
+function openPreview(f){
+  if(f.url){ fillPreview(f,f.url); return; }
+  if(f.driveId){
+    var acc=getAccount(f.accountId);
+    if(!acc || !acc.token){ toast("Hubungkan ulang akun pemilik file ini untuk membukanya (token Google tidak disimpan)."); return; }
+    toast("Mengambil file dari Drive…");
+    fetch("https://www.googleapis.com/drive/v3/files/"+f.driveId+"?alt=media",{headers:{Authorization:"Bearer "+acc.token}})
+      .then(function(r){ if(!r.ok) throw new Error("drive"); return r.blob(); })
+      .then(function(b){ f.url=URL.createObjectURL(b); fillPreview(f,f.url); })
+      .catch(function(){ toast("Gagal mengambil file dari Drive. Coba hubungkan ulang akunnya."); });
+    return;
+  }
+  toast("File tidak tersedia.");
+}
+
+/* ---------------- Upload ---------------- */
+function addFiles(fileList){
+  var connected=accounts.some(function(a){ return !!a.token; });
+  if(!connected){ toast("Masuk dengan Google / hubungkan ulang akun Drive dulu — upload asli butuh koneksi Drive aktif."); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  var list=Array.prototype.slice.call(fileList);
+  var done=0, failed=0, pending=list.length;
+  function finish(){
+    if(--pending>0) return;
+    if(done) toast(done+" file tersimpan.");
+    if(failed) toast(failed+" file gagal (akun penuh / koneksi). Periksa lagi daftar file.");
+    render();
+  }
+  list.forEach(function(file){
+    var acc=pickAccount(file.size);
+    if(!acc){ failed++; finish(); return; }
+    uploadToDrive(acc,file).then(function(){ done++; finish(); }).catch(function(){ failed++; finish(); });
+  });
+}
+
+function uploadToDrive(acc,file){
+  var headers={Authorization:"Bearer "+acc.token};
+  // 1) create metadata, 2) upload media into it
+  return fetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},headers),body:JSON.stringify({name:file.name,mimeType:file.type||"application/octet-stream"})})
+    .then(function(r){ if(!r.ok) throw new Error("create"); return r.json(); })
+    .then(function(meta){
+      return fetch("https://www.googleapis.com/upload/drive/v3/files/"+meta.id+"?uploadType=media",{method:"PATCH",headers:Object.assign({"Content-Type":file.type||"application/octet-stream"},headers),body:file})
+        .then(function(r){ if(!r.ok) throw new Error("upload"); return meta; });
+    })
+    .then(function(meta){
+      var entry={id:seq++, name:file.name, size:file.size, mime:file.type, cat:catOf(file.name,file.type), url:null, accountId:acc.id, date:Date.now(), driveId:meta.id};
+      files.push(entry);
+      if(entry.cat==="foto"||entry.cat==="video") entry.url=URL.createObjectURL(file);
+      if(fbDb && currentUser){
+        fbDb.collection("users").doc(currentUser.uid).collection("files").doc(meta.id).set({
+          name:entry.name, size:entry.size, mime:entry.mime||"", cat:entry.cat, accountId:acc.id, accountEmail:acc.email, date:entry.date
+        }).catch(function(){});
+        fbDb.collection("users").doc(currentUser.uid).collection("accounts").doc(acc.id).set({
+          name:acc.name, email:acc.email, quotaBytes:acc.quotaBytes
+        },{merge:true}).catch(function(){});
+      }
+      return entry;
+    });
+}
+
+/* ---------------- Google Drive "about" (real quota) ---------------- */
+function driveAbout(token){
+  return fetch("https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress,photoLink),storageQuota(limit,usage)",{headers:{Authorization:"Bearer "+token}})
+    .then(function(r){ if(!r.ok) throw new Error("about"); return r.json(); });
+}
+function upsertDriveAccount(token,about,isMain){
+  var email=(about.user&&about.user.emailAddress)||"";
+  var q=about.storageQuota||{};
+  var quotaBytes=parseInt(q.limit||"0",10) || 15*1024*1024*1024;
+  var existing=null;
+  accounts.forEach(function(a){ if(a.email===email) existing=a; });
+  if(existing){ existing.token=token; existing.quotaBytes=quotaBytes; return existing; }
+  var acc={id:"acc-"+seq++, name:(about.user&&about.user.displayName)||email||"Akun Google", email:email, quotaBytes:quotaBytes, color:COLORS[accounts.length%COLORS.length], token:token, photo:(about.user&&about.user.photoLink)||null, main:!!isMain};
+  accounts.push(acc);
+  return acc;
+}
+
+/* ---------------- Script loader ---------------- */
+function loadScript(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=function(){rej(new Error("load "+src))}; document.head.appendChild(s);
+  });
+}
+var FB_VER="10.12.2";
+function initFirebase(cfg){
+  if(fbReady) return Promise.resolve();
+  return loadScript("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-app-compat.js")
+    .then(function(){ return loadScript("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-auth-compat.js"); })
+    .then(function(){ return loadScript("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-firestore-compat.js"); })
+    .then(function(){
+      firebase.initializeApp({apiKey:cfg.apiKey, authDomain:cfg.authDomain, projectId:cfg.projectId, appId:cfg.appId});
+      fbAuth=firebase.auth(); fbDb=firebase.firestore(); fbReady=true;
+    });
+}
+
+/* ---------------- Sign-in flows ---------------- */
+function signInGoogle(){
+  if(!fbCfg){ $("setupDialog").showModal(); return; }
+  initFirebase(fbCfg).then(function(){
+    var provider=new firebase.auth.GoogleAuthProvider();
+    provider.addScope("profile"); provider.addScope("email"); provider.addScope(DRIVE_SCOPE);
+    provider.setCustomParameters({prompt:"select_account"});
+    return fbAuth.signInWithPopup(provider);
+  }).then(function(result){
+    currentUser=result.user;
+    var cred=firebase.auth.GoogleAuthProvider.credentialFromResult(result);
+    var token=cred&&cred.accessToken;
+    if(token){
+      return driveAbout(token).then(function(about){
+        upsertDriveAccount(token,about,true);
+        toast("Masuk sebagai "+currentUser.email+". Drive terhubung.");
+        return loadFirestoreFiles();
+      }).catch(function(){
+        toast("Masuk berhasil sebagai "+currentUser.email+", tapi kuota Drive belum terbaca. Ketuk “Hubungkan akun Drive lain” untuk menyambungkan Drive-nya.");
+        return loadFirestoreFiles();
+      });
+    }
+    toast("Masuk berhasil.");
+    return loadFirestoreFiles();
+  }).then(function(){ render(); })
+  .catch(function(err){
+    toast("Login gagal: "+(err&&err.message? err.message : "dibatalkan")+". Periksa konfigurasi Firebase & domain yang diizinkan.");
+  });
+}
+
+function loadFirestoreFiles(){
+  if(!fbDb||!currentUser) return Promise.resolve();
+  return fbDb.collection("users").doc(currentUser.uid).collection("files").orderBy("date","desc").get()
+    .then(function(snap){
+      var known={}; files.forEach(function(f){ if(f.driveId) known[f.driveId]=true; });
+      snap.forEach(function(doc){
+        var d=doc.data(); if(known[doc.id]) return;
+        if(!getAccount(d.accountId)){
+          accounts.push({id:d.accountId, name:d.accountEmail||"Akun Drive", email:d.accountEmail||"", quotaBytes:15*1024*1024*1024, color:COLORS[accounts.length%COLORS.length], token:null, photo:null, main:false});
+        }
+        files.push({id:seq++, name:d.name, size:d.size||0, mime:d.mime||"", cat:d.cat||catOf(d.name,d.mime), url:null, accountId:d.accountId, date:d.date||Date.now(), driveId:doc.id});
+      });
+    }).catch(function(){});
+}
+
+function connectExtraDrive(){
+  if(currentUser && fbCfg && fbCfg.clientId){
+    loadScript("https://accounts.google.com/gsi/client").then(function(){
+      var client=google.accounts.oauth2.initTokenClient({
+        client_id:fbCfg.clientId, scope:DRIVE_SCOPE,
+        callback:function(resp){
+          if(resp.error){ toast("Menghubungkan akun dibatalkan."); return; }
+          driveAbout(resp.access_token).then(function(about){
+            upsertDriveAccount(resp.access_token,about,false);
+            toast("Akun "+about.user.emailAddress+" terhubung. Kuota gabungan bertambah.");
+            render();
+          }).catch(function(){ toast("Token diterima tapi data Drive gagal dibaca."); });
+        }
+      });
+      client.requestAccessToken({prompt:"select_account"});
+    }).catch(function(){ toast("Gagal memuat login Google. Periksa koneksi internet."); });
+    return;
+  }
+  toast("Masuk dengan Google dulu, baru bisa menghubungkan akun Drive lain.");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function signOutAll(){
+  if(fbAuth) fbAuth.signOut();
+  currentUser=null; accounts=[]; files=[];
+  toast("Kamu sudah keluar. File di Drive & database tetap aman di akunmu.");
+  render();
+}
+
+/* ---------------- Pulihkan sesi tersimpan ----------------
+   Firebase Auth menyimpan sesi login di perangkat, jadi akun Google
+   yang sudah pernah masuk otomatis dikenali saat aplikasi dibuka lagi. */
+if(fbCfg){
+  initFirebase(fbCfg).then(function(){
+    fbAuth.onAuthStateChanged(function(u){
+      if(u && !currentUser){
+        currentUser=u;
+        loadFirestoreFiles().then(function(){ render(); });
+      }
+    });
+  }).catch(function(){});
+}
+
+/* ---------------- Events ---------------- */
+$("googleBtn").addEventListener("click",function(){
+  if(fbCfg){ signInGoogle(); } else { $("setupDialog").showModal(); }
+});
+$("extraBtn").addEventListener("click",connectExtraDrive);
+$("signOutBtn").addEventListener("click",signOutAll);
+$("profileBtn").addEventListener("click",function(){ $("setupDialog").showModal(); });
+
+$("strategy").addEventListener("change",function(){ toast("Strategi penempatan diperbarui."); });
+
+var dz=$("dropZone"), fi=$("fileInput");
+function openPicker(){
+  if(!accounts.some(function(a){ return !!a.token; })){ toast("Masuk dengan Google dulu sebelum upload — file harus masuk ke Drive asli."); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  fi.click();
+}
+dz.addEventListener("click",openPicker);
+dz.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPicker(); }});
+$("fabBtn").addEventListener("click",openPicker);
+fi.addEventListener("change",function(){ addFiles(fi.files); fi.value=""; });
+dz.addEventListener("dragover",function(e){ e.preventDefault(); dz.style.borderColor="var(--primary)"; });
+dz.addEventListener("dragleave",function(){ dz.style.borderColor="#9FC8BE"; });
+dz.addEventListener("drop",function(e){ e.preventDefault(); dz.style.borderColor="#9FC8BE"; addFiles(e.dataTransfer.files); });
+
+$("searchInput").addEventListener("input",renderFiles);
+$("sortSelect").addEventListener("change",renderFiles);
+$("chips").addEventListener("click",function(e){
+  var btn=e.target.closest? e.target.closest("button") : null;
+  if(!btn) return;
+  activeCat=btn.getAttribute("data-cat");
+  Array.prototype.forEach.call($("chips").children,function(c){ c.classList.toggle("active",c===btn); });
+  renderFiles();
+});
+
+/* bottom nav */
+document.querySelector(".bottomnav").addEventListener("click",function(e){
+  var btn=e.target.closest? e.target.closest("button") : null;
+  if(!btn) return;
+  Array.prototype.forEach.call(this.children,function(c){ c.classList.toggle("active",c===btn); });
+  var nav=btn.getAttribute("data-nav");
+  if(nav==="home") window.scrollTo({top:0,behavior:"smooth"});
+  else if(nav==="files") document.getElementById("file").scrollIntoView({behavior:"smooth"});
+  else if(nav==="accounts") document.getElementById("akun").scrollIntoView({behavior:"smooth"});
+  else if(nav==="help") $("setupDialog").showModal();
+});
+
+/* ---------------- PWA: service worker + install ---------------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBjYWNoZSBhcHAgc2hlbGwgc3VwYXlhIGFwbGlrYXNpIGJpc2EgZGktaW5zdGFsbCAoUFdBKQogICBkYW4gdGV0YXAgdGVyYnVrYSBzYWF0IGtvbmVrc2kgcHV0dXMuIERhdGEgRHJpdmUvRmlyZWJhc2Ugc2VsYWx1IGRhcmkgamFyaW5nYW4uICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjEiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgLy8gSmFuZ2FuIGNhY2hlIEFQSSBHb29nbGUgLyBGaXJlYmFzZSDigJQgc2VsYWx1IGphcmluZ2FuIGxhbmdzdW5nCiAgaWYgKHVybC5ob3N0bmFtZS5pbmRleE9mKCJnb29nbGVhcGlzLmNvbSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImZpcmViYXNlIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ3N0YXRpYy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJhY2NvdW50cy5nb29nbGUuY29tIikgPiAtMSkgewogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgcmV0dXJuIGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHIpIHsKICAgICAgICBpZiAociAmJiByLnN0YXR1cyA9PT0gMjAwICYmIGUucmVxdWVzdC5tZXRob2QgPT09ICJHRVQiKSB7CiAgICAgICAgICB2YXIgY29weSA9IHIuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcjsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo=").catch(function(){ /* install tetap ditawarkan browser bila syarat lain terpenuhi */ });
+  });
+}
+var deferredInstall=null;
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone===true;
+}
+function refreshInstallUI(){
+  var btn=$("installBtn"), ios=$("iosHint"), done=$("installedHint"), sub=$("installSub");
+  if(isStandalone()){
+    btn.style.display="none"; ios.style.display="none"; done.style.display="";
+    sub.textContent="DrivePool sedang berjalan sebagai aplikasi ter-install di perangkat ini.";
+    return;
+  }
+  done.style.display="none";
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  ios.style.display = isIOS? "" : "none";
+  btn.textContent = deferredInstall? "⬇ Install aplikasi" : "⬇ Install aplikasi (menu browser ⋮ → Install)";
+}
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); deferredInstall=e; refreshInstallUI();
+});
+window.addEventListener("appinstalled",function(){
+  deferredInstall=null; refreshInstallUI(); toast("DrivePool ter-install. Buka dari layar utama HP kamu.");
+});
+$("installBtn").addEventListener("click",function(){
+  if(deferredInstall){
+    // API resmi PWA: tampilkan dialog install bawaan browser dari event beforeinstallprompt
+    deferredInstall["prompt"]();
+    deferredInstall.userChoice.then(function(choice){
+      if(choice && choice.outcome==="accepted") toast("Memasang DrivePool…");
+      deferredInstall=null; refreshInstallUI();
+    });
+    return;
+  }
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS){ toast("Di Safari: ketuk Bagikan, lalu “Tambahkan ke Layar Utama”."); return; }
+  toast("Buka menu browser (⋮) lalu pilih “Install aplikasi / Tambahkan ke Layar Utama”.");
+});
+refreshInstallUI();
+render();
+</script>
+</body>
+</html>
