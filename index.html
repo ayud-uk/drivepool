@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
+<meta name="app-version" content="1.1.0"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -129,6 +130,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .steps-ol li{margin-bottom:7px}
 .steps-ol b{color:var(--ink)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));background:#10221D;color:#fff;padding:12px 16px;border-radius:999px;font-weight:700;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:60;max-width:92vw;text-align:center}
+/* ---------- Update bar ---------- */
+.updatebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 32px));background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:59}
+.updatebar span{flex:1;font-size:13.5px;font-weight:600;line-height:1.35}
+.updatebar button{background:#3ED6B4;color:#0B2420;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:40px;flex:0 0 auto}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 @media(min-width:560px){ .filegrid{grid-template-columns:repeat(3,1fr)} }
 </style>
@@ -183,6 +188,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <h2>Install DrivePool di HP</h2>
       <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
       <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
+      <button class="btn btn-ghost" id="updateCheckBtn" type="button" style="margin-top:10px">↻ Periksa pembaruan</button>
+      <p class="note">Versi saat ini: <b id="appVersionText">1.1.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
       <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
       <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
     </section>
@@ -273,9 +280,16 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
   </div>
 </dialog>
 
+<div class="updatebar" id="updateBar" role="status">
+  <span>Versi baru DrivePool sudah terbit dan siap dipasang.</span>
+  <button type="button" id="updateNowBtn">Update sekarang</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
+var APP_VERSION="1.1.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
 var DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 var accounts=[]; // {id,name,email,quotaBytes,color,token,photo,main}
@@ -466,7 +480,9 @@ function addFiles(fileList){
   if(!connected){ toast("Masuk dengan Google / hubungkan ulang akun Drive dulu — upload asli butuh koneksi Drive aktif."); window.scrollTo({top:0,behavior:"smooth"}); return; }
   var list=Array.prototype.slice.call(fileList);
   var done=0, failed=0, pending=list.length;
+  uploadsActive+=list.length;
   function finish(){
+    uploadsActive=Math.max(0,uploadsActive-1);
     if(--pending>0) return;
     if(done) toast(done+" file tersimpan.");
     if(failed) toast(failed+" file gagal (akun penuh / koneksi). Periksa lagi daftar file.");
@@ -672,12 +688,96 @@ document.querySelector(".bottomnav").addEventListener("click",function(e){
   else if(nav==="help") $("setupDialog").showModal();
 });
 
-/* ---------------- PWA: service worker + install ---------------- */
-if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBjYWNoZSBhcHAgc2hlbGwgc3VwYXlhIGFwbGlrYXNpIGJpc2EgZGktaW5zdGFsbCAoUFdBKQogICBkYW4gdGV0YXAgdGVyYnVrYSBzYWF0IGtvbmVrc2kgcHV0dXMuIERhdGEgRHJpdmUvRmlyZWJhc2Ugc2VsYWx1IGRhcmkgamFyaW5nYW4uICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjEiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgLy8gSmFuZ2FuIGNhY2hlIEFQSSBHb29nbGUgLyBGaXJlYmFzZSDigJQgc2VsYWx1IGphcmluZ2FuIGxhbmdzdW5nCiAgaWYgKHVybC5ob3N0bmFtZS5pbmRleE9mKCJnb29nbGVhcGlzLmNvbSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImZpcmViYXNlIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ3N0YXRpYy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJhY2NvdW50cy5nb29nbGUuY29tIikgPiAtMSkgewogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgcmV0dXJuIGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHIpIHsKICAgICAgICBpZiAociAmJiByLnN0YXR1cyA9PT0gMjAwICYmIGUucmVxdWVzdC5tZXRob2QgPT09ICJHRVQiKSB7CiAgICAgICAgICB2YXIgY29weSA9IHIuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcjsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo=").catch(function(){ /* install tetap ditawarkan browser bila syarat lain terpenuhi */ });
+/* ---------------- PWA: service worker + update live otomatis ----------------
+   Setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP
+   memperbarui dirinya sendiri — tanpa install ulang:
+   1) service worker diperiksa berkala; versi baru langsung diaktifkan
+      (SKIP_WAITING) dan halaman dimuat ulang saat controller berganti.
+   2) stempel versi di index.html terbaru dibandingkan tiap 60 detik dan
+      setiap aplikasi kembali ke depan; bila berbeda, halaman dimuat ulang.
+   Update ditunda (muncul tombol "Update sekarang") selama ada upload
+   berjalan atau dialog terbuka, supaya pekerjaan pengguna tidak terputus. */
+var swReg=null, updateReloading=false, pendingVersion=null;
+
+function appBusy(){
+  return uploadsActive>0 || !!document.querySelector("dialog[open]");
+}
+function showUpdateBar(ver){
+  pendingVersion=ver||pendingVersion;
+  $("updateBar").style.display="flex";
+}
+function applyUpdate(ver){
+  if(updateReloading) return;
+  updateReloading=true;
+  // Penjaga anti putaran: jangan auto-reload dua kali untuk versi yang sama dalam 2 menit
+  try{
+    var g=sessionStorage.getItem("dpUpdGuard");
+    if(g){
+      var parts=g.split("|");
+      if(parts[0]===(ver||"") && Date.now()-parseInt(parts[1]||"0",10) < 120000){
+        showUpdateBar(ver); updateReloading=false; return;
+      }
+    }
+    sessionStorage.setItem("dpUpdGuard",(ver||"")+"|"+Date.now());
+  }catch(e){}
+  toast("Versi baru"+(ver? " "+ver:"")+" terbit — aplikasi diperbarui otomatis…");
+  setTimeout(function(){ window.location.reload(); }, 900);
+}
+function maybeApplyUpdate(ver){
+  if(appBusy()){ showUpdateBar(ver); return; }
+  if(swReg && swReg.waiting && navigator.serviceWorker.controller){
+    swReg.waiting.postMessage({type:"SKIP_WAITING"}); // controllerchange akan memicu reload
+    return;
+  }
+  applyUpdate(ver);
+}
+function checkForUpdate(manual){
+  if(swReg){ swReg.update().catch(function(){}); }
+  fetch("index.html",{cache:"no-store"}).then(function(r){ return r.ok? r.text() : ""; }).then(function(html){
+    var m=/name="app-version"\s+content="([^"]+)"/.exec(html||"");
+    var latest=m? m[1] : null;
+    if(latest && latest!==APP_VERSION){ maybeApplyUpdate(latest); }
+    else if(manual){ toast("Sudah versi terbaru ("+APP_VERSION+"). Tidak ada pembaruan."); }
+  }).catch(function(){
+    if(manual) toast("Belum bisa memeriksa pembaruan — periksa koneksi internet, lalu coba lagi.");
   });
 }
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjIiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
+      swReg=reg;
+      reg.addEventListener("updatefound",function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener("statechange",function(){
+          if(nw.state==="installed" && navigator.serviceWorker.controller){
+            maybeApplyUpdate(null); // versi baru siap — terapkan langsung
+          }
+        });
+      });
+      if(reg.waiting && navigator.serviceWorker.controller){ maybeApplyUpdate(null); }
+    }).catch(function(){ /* install tetap ditawarkan browser bila syarat lain terpenuhi */ });
+  });
+  var ctrlReloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(ctrlReloaded) return; ctrlReloaded=true;
+    applyUpdate(pendingVersion);
+  });
+  // Periksa pembaruan: 5 detik setelah dibuka, lalu tiap 60 detik,
+  // dan setiap kali aplikasi kembali tampil di layar.
+  setTimeout(function(){ checkForUpdate(false); }, 5000);
+  setInterval(function(){ checkForUpdate(false); }, 60000);
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="visible") checkForUpdate(false);
+  });
+}
+$("updateNowBtn").addEventListener("click",function(){
+  $("updateBar").style.display="none";
+  try{ sessionStorage.removeItem("dpUpdGuard"); }catch(e){}
+  if(swReg && swReg.waiting){ swReg.waiting.postMessage({type:"SKIP_WAITING"}); setTimeout(function(){ applyUpdate(pendingVersion); }, 600); }
+  else applyUpdate(pendingVersion);
+});
+$("updateCheckBtn").addEventListener("click",function(){ checkForUpdate(true); });
+(function(){ var vt=$("appVersionText"); if(vt) vt.textContent=APP_VERSION; })();
 var deferredInstall=null;
 function isStandalone(){
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone===true;
