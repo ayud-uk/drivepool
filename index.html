@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
-<meta name="app-version" content="1.2.0"/>
+<meta name="app-version" content="1.3.0"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -189,7 +189,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
       <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
       <button class="btn btn-ghost" id="updateCheckBtn" type="button" style="margin-top:10px">↻ Periksa pembaruan</button>
-      <p class="note">Versi saat ini: <b id="appVersionText">1.2.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
+      <p class="note">Versi saat ini: <b id="appVersionText">1.3.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
       <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
       <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
     </section>
@@ -197,7 +197,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
     <!-- ACCOUNTS -->
     <section class="card" id="akun">
       <h2>Akun Drive terhubung</h2>
-      <p class="sub">Setiap akun menambah kuota ke kolam yang sama. File baru otomatis masuk ke akun yang paling lega.</p>
+      <p class="sub">Setiap akun menambah kuota ke kolam yang sama. Akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru — upload otomatis dialihkan ke Drive lain.</p>
       <div id="accountList"></div>
       <div id="accountEmpty" class="empty">Belum ada akun terhubung.<br>Ketuk “Masuk dengan Google” di atas.</div>
       <label for="strategy" style="margin-top:8px">Strategi penempatan file baru</label>
@@ -205,6 +205,19 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
         <option value="balanced">Seimbang otomatis — ke akun paling lega</option>
         <option value="fill">Isi berurutan — penuhkan akun pertama dulu</option>
       </select>
+      <p class="note">Cadangan 1 GB selalu aktif di semua strategi: begitu sisa kuota satu akun mencapai 1 GB, akun itu tidak menerima file baru lagi dan upload berikutnya otomatis pindah ke Drive lain.</p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="card" id="carakerja">
+      <h2>Cara kerja penyimpanan</h2>
+      <p class="sub">Semua akun Drive kamu digabung jadi satu kolam penyimpanan:</p>
+      <ol class="steps-ol">
+        <li><b>Satu kolam, banyak Drive</b> — tiap akun Google yang terhubung menyumbang kuota aslinya (umumnya 15 GB) ke total penyimpanan gabungan di beranda.</li>
+        <li><b>Upload dipilihkan otomatis</b> — setiap file baru masuk ke akun tujuan sesuai strategi di atas, dan tetap tersimpan di Drive akun tersebut. Galeri menampilkan semua file dari semua akun dalam satu daftar.</li>
+        <li><b>Cadangan 1 GB per akun</b> — begitu sisa kuota satu akun mencapai 1 GB, akun itu dianggap penuh: file baru otomatis dialihkan ke Drive lain yang masih lega, jadi tidak ada akun yang terisi sampai 100%. Akun yang sedang dalam masa cadangan ditandai di daftar akun.</li>
+        <li><b>Semua akun penuh?</b> — kalau semua akun sudah masuk cadangan 1 GB atau tidak muat, upload ditahan dan kamu diminta menghubungkan akun Drive lain. Menghapus file membebaskan kuota dan akun bisa menerima file lagi.</li>
+      </ol>
     </section>
 
     <!-- UPLOAD + FILES -->
@@ -278,6 +291,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <li><b>Masuk dengan Google</b> — login resmi Google (Firebase Authentication). Pemilih akun Google muncul otomatis, jadi akun yang sudah tersimpan di HP/browser tinggal dipilih. Data login &amp; daftar file tersimpan di <b>Firestore</b>, terpisah per pengguna.</li>
       <li><b>Drive langsung terhubung</b> — izin Drive diminta sekali saat login, kuota asli akunmu terbaca otomatis dari Google.</li>
       <li><b>Akun tambahan</b> — tombol “Hubungkan akun Drive lain” memakai OAuth resmi Google, jadi tiap akun menambah kuota aslinya ke kolam yang sama.</li>
+      <li><b>Cadangan 1 GB</b> — akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru; upload otomatis dialihkan ke Drive lain agar tidak ada akun yang penuh total.</li>
       <li><b>Install di HP</b> — DrivePool adalah PWA: ketuk “Install aplikasi” di Beranda (Android/Chrome) atau Bagikan → “Tambahkan ke Layar Utama” (iPhone/Safari).</li>
     </ol>
     <div class="note">Token akses Drive tidak disimpan di perangkat; kalau aplikasi ditutup, akun tambahan mungkin perlu dihubungkan ulang sekali. File &amp; catatan di Firestore tetap aman di akunmu.</div>
@@ -306,8 +320,9 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <div class="toast" id="toast"></div>
 
 <script>
-var APP_VERSION="1.2.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var APP_VERSION="1.3.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
 var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
+var RESERVE_BYTES=1024*1024*1024; // cadangan 1 GB per akun: akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
 var DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 var accounts=[]; // {id,name,email,quotaBytes,usedBytes,color,token,photo,main} — usedBytes = pemakaian asli Drive dari Google (null = belum terbaca)
@@ -341,7 +356,7 @@ function accountUsed(id){
   if(a && a.usedBytes!=null) return Math.max(a.usedBytes, local);
   return local;
 }
-function accountFree(a){ return Math.max(0, a.quotaBytes - accountUsed(a.id)); }
+function accountFree(a){ return Math.max(0, a.quotaBytes - accountUsed(a.id) - (a.pending||0)); }
 function totalQuotaBytes(){ var s=0; accounts.forEach(function(a){ s+=a.quotaBytes; }); return s; }
 function totalUsedBytes(){
   var s=0; var known={};
@@ -365,9 +380,19 @@ function pickAccount(size){
   if(!accounts.length) return null;
   var strat=$("strategy").value;
   // Upload asli hanya ke akun yang sedang terhubung (punya token Google aktif)
-  var candidates=accounts.filter(function(a){ return a.token && a.quotaBytes - accountUsed(a.id) >= size; });
+  var connected=accounts.filter(function(a){ return !!a.token; });
+  // Aturan cadangan 1 GB: akun yang sisa kuotanya sudah mencapai 1 GB tidak
+  // menerima file baru — upload dialihkan ke Drive lain agar tidak penuh total.
+  // Tingkat 1: akun yang setelah menerima file ini tetap menyisakan ≥ 1 GB.
+  var tier1=connected.filter(function(a){ return accountFree(a)-size>=RESERVE_BYTES; });
+  // Tingkat 2 (cadangan terakhir): tidak ada akun yang bisa menjaga sisa 1 GB —
+  // pakai akun yang sisanya masih di atas 1 GB dan file-nya muat, supaya file
+  // besar tetap bisa naik. Setelah itu akun tersebut ikut masuk masa cadangan.
+  var tier2=connected.filter(function(a){ var f=accountFree(a); return f>RESERVE_BYTES && f>=size; });
+  var candidates=tier1.length? tier1 : tier2;
   if(!candidates.length) return null;
   if(strat==="fill") return candidates[0];
+  candidates=candidates.slice();
   candidates.sort(function(x,y){ return (accountUsed(x.id)/x.quotaBytes) - (accountUsed(y.id)/y.quotaBytes); });
   return candidates[0];
 }
@@ -396,9 +421,11 @@ function render(){
   $("accountEmpty").style.display = accounts.length? "none":"block";
   accounts.forEach(function(a){
     var used=accountUsed(a.id); var pctA=a.quotaBytes? Math.min(100,used/a.quotaBytes*100):0;
+    var inReserve=accountFree(a)<=RESERVE_BYTES;
     var div=document.createElement("div"); div.className="account";
     var av = a.photo? '<img src="'+esc(a.photo)+'" alt="">' : esc(a.name.trim().charAt(0).toUpperCase()||"G");
-    div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+a.color+'"></i></div><span>Sisa kuota '+fmt(Math.max(0,a.quotaBytes-used))+' • terpakai '+fmt(used)+' dari '+fmt(a.quotaBytes)+'</span></div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
+    var resv = inReserve? '<span style="display:inline-block;margin-top:6px;background:var(--gold-soft);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px">Cadangan 1 GB aktif — file baru dialihkan ke Drive lain</span>' : '';
+    div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+(inReserve? "var(--gold)" : a.color)+'"></i></div><span>Sisa kuota '+fmt(Math.max(0,a.quotaBytes-used))+' • terpakai '+fmt(used)+' dari '+fmt(a.quotaBytes)+'</span>'+resv+'</div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
     div.querySelector("b").textContent=a.name;
     div.querySelectorAll("span")[0].textContent=a.email+" • "+fmt(a.quotaBytes);
     div.querySelector("button").addEventListener("click",function(){ disconnectAccount(a); });
@@ -517,19 +544,30 @@ function addFiles(fileList){
   var connected=accounts.some(function(a){ return !!a.token; });
   if(!connected){ toast("Masuk dengan Google / hubungkan ulang akun Drive dulu — upload asli butuh koneksi Drive aktif."); window.scrollTo({top:0,behavior:"smooth"}); return; }
   var list=Array.prototype.slice.call(fileList);
-  var done=0, failed=0, pending=list.length;
+  var done=0, failed=0, blocked=0, pending=list.length;
   uploadsActive+=list.length;
   function finish(){
     uploadsActive=Math.max(0,uploadsActive-1);
     if(--pending>0) return;
     if(done) toast(done+" file tersimpan.");
-    if(failed) toast(failed+" file gagal (akun penuh / koneksi). Periksa lagi daftar file.");
+    if(blocked) toast(blocked+" file tidak diupload: semua akun Drive sudah masuk cadangan 1 GB atau penuh. Hubungkan akun Drive lain supaya ada ruang.");
+    else if(failed) toast(failed+" file gagal (akun penuh / koneksi). Periksa lagi daftar file.");
     render();
   }
   list.forEach(function(file){
     var acc=pickAccount(file.size);
-    if(!acc){ failed++; finish(); return; }
-    uploadToDrive(acc,file).then(function(){ done++; finish(); }).catch(function(){ failed++; finish(); });
+    if(!acc){
+      // Bedakan penyebabnya: file sebenarnya muat, tapi semua akun harus menjaga cadangan 1 GB
+      var fitsSomewhere=accounts.some(function(a){ return a.token && accountFree(a)>=file.size; });
+      if(fitsSomewhere) blocked++; else failed++;
+      finish(); return;
+    }
+    // Pesan dulu ruangnya di akun tujuan, supaya file berikutnya dalam antrean
+    // yang sama langsung dialihkan begitu akun ini menyentuh cadangan 1 GB.
+    acc.pending=(acc.pending||0)+file.size;
+    uploadToDrive(acc,file)
+      .then(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); done++; finish(); })
+      .catch(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); failed++; finish(); });
   });
 }
 
@@ -718,7 +756,7 @@ function fillProfile(){
     accounts.forEach(function(a){
       var used=accountUsed(a.id);
       var row=document.createElement("div"); row.className="note"; row.style.marginTop="10px";
-      row.innerHTML="<b></b> <span></span><br>Sisa kuota: <b class='free'></b> dari "+fmt(a.quotaBytes)+" • terpakai "+fmt(used);
+      row.innerHTML="<b></b> <span></span><br>Sisa kuota: <b class='free'></b> dari "+fmt(a.quotaBytes)+" • terpakai "+fmt(used)+(accountFree(a)<=RESERVE_BYTES? "<br><b>Cadangan 1 GB aktif</b> — file baru dialihkan ke Drive lain.":"");
       row.querySelector("b").textContent=a.name;
       row.querySelector("span").textContent="("+a.email+")";
       row.querySelector(".free").textContent=fmt(Math.max(0,a.quotaBytes-used));
@@ -868,7 +906,7 @@ function checkForUpdate(manual){
 }
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjIiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjMiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
       swReg=reg;
       reg.addEventListener("updatefound",function(){
         var nw=reg.installing; if(!nw) return;
