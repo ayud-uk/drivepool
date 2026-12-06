@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
-<meta name="app-version" content="1.1.0"/>
+<meta name="app-version" content="1.2.0"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -147,7 +147,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.75 3.75 0 0 1 17.5 18H7Z" fill="#fff"/><path d="M12 12v5M9.8 14.8 12 12.6l2.2 2.2" stroke="#0E7C6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="t"><b>DrivePool</b><span id="barSub">Penyimpanan Drive gabungan</span></div>
-    <button class="iconbtn" id="profileBtn" type="button" aria-label="Pengaturan Firebase & bantuan">
+    <button class="iconbtn" id="profileBtn" type="button" aria-label="Profil akun">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>
     </button>
   </header>
@@ -189,7 +189,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
       <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
       <button class="btn btn-ghost" id="updateCheckBtn" type="button" style="margin-top:10px">↻ Periksa pembaruan</button>
-      <p class="note">Versi saat ini: <b id="appVersionText">1.1.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
+      <p class="note">Versi saat ini: <b id="appVersionText">1.2.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
       <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
       <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
     </section>
@@ -251,6 +251,24 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
   </nav>
 </div>
 
+<!-- PROFILE DIALOG -->
+<dialog id="profileDialog">
+  <div class="sheet">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="avatar" id="profAvatar" style="width:56px;height:56px;font-size:22px;background:var(--primary)">?</div>
+      <div style="flex:1;min-width:0">
+        <h3 id="profName" style="margin:0">Belum masuk</h3>
+        <p id="profEmail" style="color:var(--muted);font-size:13.5px;margin:2px 0 0;word-break:break-all">Masuk dengan Google untuk menghubungkan Drive kamu.</p>
+      </div>
+    </div>
+    <div id="profAccounts"></div>
+    <button class="btn btn-primary" id="profSignInBtn" type="button" style="margin-top:14px">Masuk dengan Google</button>
+    <button class="btn btn-ghost" id="profRefreshBtn" type="button" style="margin-top:10px;display:none">↻ Perbarui kuota Drive</button>
+    <button class="btn btn-danger" id="profSignOutBtn" type="button" style="margin-top:10px;display:none;width:100%">Keluar dari akun</button>
+    <button class="btn btn-ghost" type="button" style="margin-top:10px" onclick="document.getElementById('profileDialog').close()">Tutup</button>
+  </div>
+</dialog>
+
 <!-- SETUP / HELP DIALOG -->
 <dialog id="setupDialog">
   <div class="sheet">
@@ -288,11 +306,11 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 <div class="toast" id="toast"></div>
 
 <script>
-var APP_VERSION="1.1.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var APP_VERSION="1.2.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
 var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
 var DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
-var accounts=[]; // {id,name,email,quotaBytes,color,token,photo,main}
+var accounts=[]; // {id,name,email,quotaBytes,usedBytes,color,token,photo,main} — usedBytes = pemakaian asli Drive dari Google (null = belum terbaca)
 var files=[];    // {id,name,size,mime,cat,url,accountId,date,driveId}
 var activeCat="all";
 var seq=1;
@@ -315,9 +333,22 @@ function fmt(bytes){
 }
 var toastTimer=null;
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.style.display="none"},3200); }
-function accountUsed(id){ var s=0; files.forEach(function(f){ if(f.accountId===id) s+=f.size; }); return s; }
+function accountUsed(id){
+  // Pemakaian asli dari Google Drive (storageQuota.usage) bila sudah terbaca;
+  // file lokal aplikasi tidak boleh melebihi angka itu, jadi ambil yang terbesar.
+  var a=getAccount(id); var local=0;
+  files.forEach(function(f){ if(f.accountId===id) local+=f.size; });
+  if(a && a.usedBytes!=null) return Math.max(a.usedBytes, local);
+  return local;
+}
+function accountFree(a){ return Math.max(0, a.quotaBytes - accountUsed(a.id)); }
 function totalQuotaBytes(){ var s=0; accounts.forEach(function(a){ s+=a.quotaBytes; }); return s; }
-function totalUsedBytes(){ var s=0; files.forEach(function(f){ s+=f.size; }); return s; }
+function totalUsedBytes(){
+  var s=0; var known={};
+  accounts.forEach(function(a){ s+=accountUsed(a.id); known[a.id]=true; });
+  files.forEach(function(f){ if(!known[f.accountId]) s+=f.size; });
+  return s;
+}
 function catOf(name,mime){
   var m=(mime||"").toLowerCase(); var n=(name||"").toLowerCase();
   if(m.indexOf("image/")===0) return "foto";
@@ -357,7 +388,7 @@ function render(){
     leg.innerHTML="";
     accounts.forEach(function(a){
       var s=document.createElement("span");
-      s.innerHTML='<i style="background:'+a.color+'"></i>'+esc(a.name)+" — "+fmt(accountUsed(a.id))+" / "+fmt(a.quotaBytes);
+      s.innerHTML='<i style="background:'+a.color+'"></i>'+esc(a.name)+" — sisa "+fmt(accountFree(a))+" dari "+fmt(a.quotaBytes);
       leg.appendChild(s);
     });
   }
@@ -367,12 +398,17 @@ function render(){
     var used=accountUsed(a.id); var pctA=a.quotaBytes? Math.min(100,used/a.quotaBytes*100):0;
     var div=document.createElement("div"); div.className="account";
     var av = a.photo? '<img src="'+esc(a.photo)+'" alt="">' : esc(a.name.trim().charAt(0).toUpperCase()||"G");
-    div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+a.color+'"></i></div><span>'+fmt(used)+' terpakai • sisa '+fmt(a.quotaBytes-used)+'</span></div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
+    div.innerHTML='<div class="avatar" style="background:'+a.color+'">'+av+'</div><div class="account-meta"><b></b><span></span><div class="meter"><i style="width:'+pctA+'%;background:'+a.color+'"></i></div><span>Sisa kuota '+fmt(Math.max(0,a.quotaBytes-used))+' • terpakai '+fmt(used)+' dari '+fmt(a.quotaBytes)+'</span></div><button class="btn btn-danger btn-small" type="button">Putuskan</button>';
     div.querySelector("b").textContent=a.name;
     div.querySelectorAll("span")[0].textContent=a.email+" • "+fmt(a.quotaBytes);
     div.querySelector("button").addEventListener("click",function(){ disconnectAccount(a); });
     list.appendChild(div);
   });
+  // app bar profile icon: foto / inisial akun yang masuk
+  var pb=$("profileBtn");
+  if(currentUser && currentUser.photoURL){ pb.innerHTML='<img src="'+esc(currentUser.photoURL)+'" alt="">'; }
+  else if(currentUser){ pb.innerHTML='<span style="font-weight:800;font-size:16px">'+esc((currentUser.displayName||currentUser.email||"G").trim().charAt(0).toUpperCase())+'</span>'; }
+  else { pb.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>'; }
   // connect card state
   var signed = !!currentUser;
   $("modeDot").className = "dot"+(signed?" on":"");
@@ -432,6 +468,8 @@ function disconnectAccount(a){
 }
 
 function deleteFile(f){
+  var accDel=getAccount(f.accountId);
+  if(accDel && accDel.usedBytes!=null){ accDel.usedBytes=Math.max(0,accDel.usedBytes-f.size); persistAccount(accDel); }
   if(f.driveId){
     var acc=getAccount(f.accountId);
     if(acc && acc.token){
@@ -507,14 +545,13 @@ function uploadToDrive(acc,file){
     .then(function(meta){
       var entry={id:seq++, name:file.name, size:file.size, mime:file.type, cat:catOf(file.name,file.type), url:null, accountId:acc.id, date:Date.now(), driveId:meta.id};
       files.push(entry);
+      if(acc.usedBytes!=null) acc.usedBytes+=file.size; // sisa kuota langsung berkurang sesuai ukuran file
       if(entry.cat==="foto"||entry.cat==="video") entry.url=URL.createObjectURL(file);
       if(fbDb && currentUser){
         fbDb.collection("users").doc(currentUser.uid).collection("files").doc(meta.id).set({
           name:entry.name, size:entry.size, mime:entry.mime||"", cat:entry.cat, accountId:acc.id, accountEmail:acc.email, date:entry.date
         }).catch(function(){});
-        fbDb.collection("users").doc(currentUser.uid).collection("accounts").doc(acc.id).set({
-          name:acc.name, email:acc.email, quotaBytes:acc.quotaBytes
-        },{merge:true}).catch(function(){});
+        persistAccount(acc);
       }
       return entry;
     });
@@ -525,15 +562,32 @@ function driveAbout(token){
   return fetch("https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress,photoLink),storageQuota(limit,usage)",{headers:{Authorization:"Bearer "+token}})
     .then(function(r){ if(!r.ok) throw new Error("about"); return r.json(); });
 }
+function persistAccount(a){
+  // Simpan kuota & pemakaian asli akun ke Firestore (kunci: email) supaya
+  // sisa kuota tetap tampil benar saat aplikasi dibuka lagi, bukan kosong lagi.
+  if(!fbDb || !currentUser || !a.email) return;
+  fbDb.collection("users").doc(currentUser.uid).collection("accounts").doc(a.email).set({
+    name:a.name, email:a.email, quotaBytes:a.quotaBytes,
+    usedBytes:(a.usedBytes!=null? a.usedBytes : accountUsed(a.id))
+  },{merge:true}).catch(function(){});
+}
 function upsertDriveAccount(token,about,isMain){
   var email=(about.user&&about.user.emailAddress)||"";
   var q=about.storageQuota||{};
   var quotaBytes=parseInt(q.limit||"0",10) || 15*1024*1024*1024;
+  var usedBytes=parseInt(q.usage||"0",10)||0; // pemakaian asli Drive akun ini dari Google
   var existing=null;
   accounts.forEach(function(a){ if(a.email===email) existing=a; });
-  if(existing){ existing.token=token; existing.quotaBytes=quotaBytes; return existing; }
-  var acc={id:"acc-"+seq++, name:(about.user&&about.user.displayName)||email||"Akun Google", email:email, quotaBytes:quotaBytes, color:COLORS[accounts.length%COLORS.length], token:token, photo:(about.user&&about.user.photoLink)||null, main:!!isMain};
+  if(existing){
+    existing.token=token; existing.quotaBytes=quotaBytes; existing.usedBytes=usedBytes;
+    if(about.user&&about.user.photoLink) existing.photo=about.user.photoLink;
+    if(isMain) existing.main=true;
+    persistAccount(existing);
+    return existing;
+  }
+  var acc={id:"acc-"+seq++, name:(about.user&&about.user.displayName)||email||"Akun Google", email:email, quotaBytes:quotaBytes, usedBytes:usedBytes, color:COLORS[accounts.length%COLORS.length], token:token, photo:(about.user&&about.user.photoLink)||null, main:!!isMain};
   accounts.push(acc);
+  persistAccount(acc);
   return acc;
 }
 
@@ -569,8 +623,8 @@ function signInGoogle(){
     var token=cred&&cred.accessToken;
     if(token){
       return driveAbout(token).then(function(about){
-        upsertDriveAccount(token,about,true);
-        toast("Masuk sebagai "+currentUser.email+". Drive terhubung.");
+        var acc=upsertDriveAccount(token,about,true);
+        toast("Masuk sebagai "+currentUser.email+". Drive terhubung — sisa kuota "+fmt(accountFree(acc))+" dari "+fmt(acc.quotaBytes)+".");
         return loadFirestoreFiles();
       }).catch(function(){
         toast("Masuk berhasil sebagai "+currentUser.email+", tapi kuota Drive belum terbaca. Ketuk “Hubungkan akun Drive lain” untuk menyambungkan Drive-nya.");
@@ -587,15 +641,37 @@ function signInGoogle(){
 
 function loadFirestoreFiles(){
   if(!fbDb||!currentUser) return Promise.resolve();
-  return fbDb.collection("users").doc(currentUser.uid).collection("files").orderBy("date","desc").get()
+  // Muat dulu kuota & pemakaian asli tiap akun yang pernah terhubung,
+  // supaya sisa kuota langsung tampil benar (bukan 0 / kosong lagi).
+  return fbDb.collection("users").doc(currentUser.uid).collection("accounts").get()
+    .then(function(asnap){
+      asnap.forEach(function(doc){
+        var d=doc.data(); if(!d || !d.email) return;
+        var found=null;
+        accounts.forEach(function(a){ if(a.email===d.email) found=a; });
+        if(found){
+          if(found.usedBytes==null && typeof d.usedBytes==="number") found.usedBytes=d.usedBytes;
+          if(d.quotaBytes) found.quotaBytes=d.quotaBytes;
+        } else {
+          accounts.push({id:"acc-"+seq++, name:d.name||d.email, email:d.email, quotaBytes:d.quotaBytes||15*1024*1024*1024, usedBytes:(typeof d.usedBytes==="number"? d.usedBytes : null), color:COLORS[accounts.length%COLORS.length], token:null, photo:null, main:false});
+        }
+      });
+    }).catch(function(){})
+    .then(function(){
+      return fbDb.collection("users").doc(currentUser.uid).collection("files").orderBy("date","desc").get();
+    })
     .then(function(snap){
       var known={}; files.forEach(function(f){ if(f.driveId) known[f.driveId]=true; });
       snap.forEach(function(doc){
         var d=doc.data(); if(known[doc.id]) return;
-        if(!getAccount(d.accountId)){
-          accounts.push({id:d.accountId, name:d.accountEmail||"Akun Drive", email:d.accountEmail||"", quotaBytes:15*1024*1024*1024, color:COLORS[accounts.length%COLORS.length], token:null, photo:null, main:false});
+        var acc=null;
+        accounts.forEach(function(a){ if(d.accountEmail && a.email===d.accountEmail) acc=a; });
+        if(!acc) acc=getAccount(d.accountId);
+        if(!acc){
+          acc={id:d.accountId, name:d.accountEmail||"Akun Drive", email:d.accountEmail||"", quotaBytes:15*1024*1024*1024, usedBytes:null, color:COLORS[accounts.length%COLORS.length], token:null, photo:null, main:false};
+          accounts.push(acc);
         }
-        files.push({id:seq++, name:d.name, size:d.size||0, mime:d.mime||"", cat:d.cat||catOf(d.name,d.mime), url:null, accountId:d.accountId, date:d.date||Date.now(), driveId:doc.id});
+        files.push({id:seq++, name:d.name, size:d.size||0, mime:d.mime||"", cat:d.cat||catOf(d.name,d.mime), url:null, accountId:acc.id, date:d.date||Date.now(), driveId:doc.id});
       });
     }).catch(function(){});
 }
@@ -608,8 +684,8 @@ function connectExtraDrive(){
         callback:function(resp){
           if(resp.error){ toast("Menghubungkan akun dibatalkan."); return; }
           driveAbout(resp.access_token).then(function(about){
-            upsertDriveAccount(resp.access_token,about,false);
-            toast("Akun "+about.user.emailAddress+" terhubung. Kuota gabungan bertambah.");
+            var acc=upsertDriveAccount(resp.access_token,about,false);
+            toast("Akun "+about.user.emailAddress+" terhubung — sisa kuota "+fmt(accountFree(acc))+" dari "+fmt(acc.quotaBytes)+". Kuota gabungan bertambah.");
             render();
           }).catch(function(){ toast("Token diterima tapi data Drive gagal dibaca."); });
         }
@@ -627,6 +703,51 @@ function signOutAll(){
   currentUser=null; accounts=[]; files=[];
   toast("Kamu sudah keluar. File di Drive & database tetap aman di akunmu.");
   render();
+}
+
+/* ---------------- Profil akun (ikon profil di app bar) ---------------- */
+function fillProfile(){
+  var signed=!!currentUser;
+  $("profName").textContent = signed? (currentUser.displayName||"Pengguna Google") : "Belum masuk";
+  $("profEmail").textContent = signed? (currentUser.email||"") : "Masuk dengan Google untuk menghubungkan Drive kamu.";
+  var av=$("profAvatar");
+  if(signed && currentUser.photoURL){ av.innerHTML='<img src="'+esc(currentUser.photoURL)+'" alt="">'; av.style.background="transparent"; av.textContent=""; }
+  else { av.innerHTML=""; av.style.background="var(--primary)"; av.textContent = signed? (currentUser.displayName||currentUser.email||"G").trim().charAt(0).toUpperCase() : "?"; }
+  var wrap=$("profAccounts"); wrap.innerHTML="";
+  if(accounts.length){
+    accounts.forEach(function(a){
+      var used=accountUsed(a.id);
+      var row=document.createElement("div"); row.className="note"; row.style.marginTop="10px";
+      row.innerHTML="<b></b> <span></span><br>Sisa kuota: <b class='free'></b> dari "+fmt(a.quotaBytes)+" • terpakai "+fmt(used);
+      row.querySelector("b").textContent=a.name;
+      row.querySelector("span").textContent="("+a.email+")";
+      row.querySelector(".free").textContent=fmt(Math.max(0,a.quotaBytes-used));
+      wrap.appendChild(row);
+    });
+  } else if(signed){
+    var n=document.createElement("div"); n.className="note"; n.style.marginTop="10px";
+    n.textContent="Kuota Drive belum terbaca untuk akun ini. Ketuk “Perbarui kuota Drive” di bawah, atau hubungkan akun Drive dari Beranda.";
+    wrap.appendChild(n);
+  }
+  $("profSignInBtn").style.display = signed? "none":"";
+  $("profRefreshBtn").style.display = accounts.some(function(a){return !!a.token})? "":"none";
+  $("profSignOutBtn").style.display = signed? "":"none";
+}
+function openProfile(){ fillProfile(); $("profileDialog").showModal(); }
+function refreshQuotas(){
+  var withToken=accounts.filter(function(a){ return !!a.token; });
+  if(!withToken.length){ toast("Tidak ada akun Drive yang sedang terhubung untuk diperbarui kuotanya."); return; }
+  toast("Membaca kuota terbaru dari Google Drive…");
+  var pending=withToken.length;
+  withToken.forEach(function(a){
+    driveAbout(a.token).then(function(about){
+      var q=about.storageQuota||{};
+      var lim=parseInt(q.limit||"0",10); if(lim>0) a.quotaBytes=lim;
+      a.usedBytes=parseInt(q.usage||"0",10)||0;
+      persistAccount(a);
+    }).catch(function(){})
+    .then(function(){ if(--pending===0){ render(); if($("profileDialog").open) fillProfile(); toast("Kuota diperbarui dari Google Drive."); } });
+  });
 }
 
 /* ---------------- Pulihkan sesi tersimpan ----------------
@@ -649,7 +770,10 @@ $("googleBtn").addEventListener("click",function(){
 });
 $("extraBtn").addEventListener("click",connectExtraDrive);
 $("signOutBtn").addEventListener("click",signOutAll);
-$("profileBtn").addEventListener("click",function(){ $("setupDialog").showModal(); });
+$("profileBtn").addEventListener("click",openProfile);
+$("profSignInBtn").addEventListener("click",function(){ $("profileDialog").close(); signInGoogle(); });
+$("profRefreshBtn").addEventListener("click",refreshQuotas);
+$("profSignOutBtn").addEventListener("click",function(){ $("profileDialog").close(); signOutAll(); });
 
 $("strategy").addEventListener("change",function(){ toast("Strategi penempatan diperbarui."); });
 
