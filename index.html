@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0E7C6B"/>
-<meta name="app-version" content="1.3.0"/>
+<meta name="app-version" content="1.4.0"/>
 <meta name="description" content="DrivePool — foto, video, musik & dokumen dari banyak akun Google Drive dalam satu aplikasi. Bisa di-install di HP."/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBCMTQxMSIsImRlc2NyaXB0aW9uIjoiUGVueWltcGFuYW4gZm90bywgdmlkZW8sIG11c2lrICYgZG9rdW1lbiBkYXJpIGJhbnlhayBha3VuIEdvb2dsZSBEcml2ZSBkYWxhbSBzYXR1IGFwbGlrYXNpLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwiaWQiOiIuLyIsImxhbmciOiJpZCIsIm5hbWUiOiJEcml2ZVBvb2wg4oCUIFN0b3JhZ2UgQXBwIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRyaXZlUG9vbCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwRTdDNkIifQ=="/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -134,6 +134,27 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .updatebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 32px));background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:59}
 .updatebar span{flex:1;font-size:13.5px;font-weight:600;line-height:1.35}
 .updatebar button{background:#3ED6B4;color:#0B2420;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:40px;flex:0 0 auto}
+/* ---------- Upload progress (loading kecil) ---------- */
+.uploadbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(154px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.22);z-index:61}
+.uploadbar.show{display:block}
+.upload-top{display:flex;align-items:center;gap:10px}
+.upload-ico{width:24px;height:24px;flex:0 0 auto;display:grid;place-items:center}
+.upload-spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--primary);animation:upspin .8s linear infinite}
+@keyframes upspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .upload-spin{animation-duration:2.4s} }
+.upload-head{flex:1;min-width:0}
+.upload-head b{display:block;font-size:13.5px;line-height:1.3}
+.upload-head span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upload-count{flex:0 0 auto;background:var(--surface2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.uploadbar.is-done .upload-count{background:#E3F4E8;color:#1E7A38}
+.uploadbar.is-warn .upload-count{background:var(--gold-soft);color:var(--ink)}
+.upload-close{flex:0 0 auto;width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0}
+.upload-track{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:10px}
+.upload-track i{display:block;height:100%;width:0%;background:var(--primary);border-radius:999px;transition:width .25s ease}
+.uploadbar.is-done .upload-track i{background:#2FA84F}
+.uploadbar.is-warn .upload-track i{background:var(--gold)}
+.upload-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:7px}
+.upload-meta b{color:var(--ink)}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
 @media(min-width:560px){ .filegrid{grid-template-columns:repeat(3,1fr)} }
 </style>
@@ -189,7 +210,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
       <p class="sub" id="installSub">Pasang sebagai aplikasi: muncul di layar utama, buka layar penuh seperti APK, tanpa perlu Play Store.</p>
       <button class="btn btn-primary" id="installBtn" type="button">⬇ Install aplikasi</button>
       <button class="btn btn-ghost" id="updateCheckBtn" type="button" style="margin-top:10px">↻ Periksa pembaruan</button>
-      <p class="note">Versi saat ini: <b id="appVersionText">1.3.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
+      <p class="note">Versi saat ini: <b id="appVersionText">1.4.0</b> • <b>Pembaruan otomatis aktif</b> — setiap ada perubahan yang diterbitkan, aplikasi yang ter-install di HP memeriksa sendiri tiap menit dan saat dibuka, lalu memuat ulang ke versi terbaru. Tidak perlu install ulang dan tidak perlu buka Play Store.</p>
       <p class="note" id="iosHint" style="display:none">Di iPhone/iPad: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>“Tambahkan ke Layar Utama”</b>.</p>
       <p class="note" id="installedHint" style="display:none">✅ DrivePool sudah ter-install di perangkat ini. Buka dari ikon di layar utama.</p>
     </section>
@@ -317,10 +338,25 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 0}
   <button type="button" id="updateNowBtn">Update sekarang</button>
 </div>
 
+<!-- UPLOAD PROGRESS (loading kecil selama upload berjalan) -->
+<div class="uploadbar" id="uploadBar" role="status" aria-live="polite" aria-label="Progres upload file">
+  <div class="upload-top">
+    <span class="upload-ico" id="upIco"><span class="upload-spin" aria-hidden="true"></span></span>
+    <div class="upload-head">
+      <b id="upTitle">Mengunggah file…</b>
+      <span id="upCurrent">Menyiapkan upload…</span>
+    </div>
+    <span class="upload-count" id="upCount">0/0</span>
+    <button class="upload-close" id="upClose" type="button" aria-label="Tutup indikator upload" style="display:none">✕</button>
+  </div>
+  <div class="upload-track"><i id="upFill"></i></div>
+  <div class="upload-meta"><b id="upPct">0%</b><span id="upBytes"></span><span id="upRemain"></span></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-var APP_VERSION="1.3.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
+var APP_VERSION="1.4.0"; // harus sama dengan meta app-version di <head> — dinaikkan setiap ada perubahan yang diterbitkan
 var uploadsActive=0;     // jumlah upload yang sedang berjalan (update otomatis ditunda selama > 0)
 var RESERVE_BYTES=1024*1024*1024; // cadangan 1 GB per akun: akun yang sisa kuotanya mencapai 1 GB berhenti menerima file baru
 var COLORS=["#0E7C6B","#12324A","#D9A441","#B85C38","#5B7A99","#6A8E5A","#8A5BA6","#2A7FFF"];
@@ -348,6 +384,108 @@ function fmt(bytes){
 }
 var toastTimer=null;
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.style.display="none"},3200); }
+
+/* ---------------- Indikator progres upload (loading kecil) ----------------
+   Muncul selama ada file yang diupload: spinner + hitungan "x dari y file",
+   nama file yang sedang naik, dan bar progres berdasarkan byte yang sudah
+   terkirim (dari progres asli XMLHttpRequest). Berubah jadi tanda selesai
+   (✓ hijau / ⚠ emas) begitu SEMUA file beres, supaya jelas sudah masuk
+   semua atau belum, lalu hilang sendiri beberapa detik kemudian. */
+var upState=null, upHideTimer=null, upSeq=1;
+var UP_SPIN='<span class="upload-spin" aria-hidden="true"></span>';
+var UP_CHECK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2FA84F"/><path d="M8 12.5 11 15.5 16.5 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var UP_WARN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#D9A441"/><path d="M12 7v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.4" fill="#fff"/></svg>';
+function upStart(count,totalBytes){
+  if(!upState || upState.finished){
+    upState={total:0,done:0,failed:0,blocked:0,totalBytes:0,perFile:{},finished:false};
+  }
+  clearTimeout(upHideTimer);
+  upState.total+=count; upState.totalBytes+=totalBytes; upState.finished=false;
+  var bar=$("uploadBar");
+  bar.classList.add("show"); bar.classList.remove("is-done","is-warn");
+  $("upIco").innerHTML=UP_SPIN;
+  $("upClose").style.display="none";
+  $("upTitle").textContent="Mengunggah file…";
+  upRender();
+}
+function upRegister(file){
+  if(!upState) upStart(0,0);
+  var id="up-"+(upSeq++);
+  upState.perFile[id]={name:file.name,size:file.size||0,loaded:0,status:"active"};
+  return id;
+}
+function upProgress(id,loaded){
+  if(!upState) return;
+  var p=upState.perFile[id]; if(!p || p.status!=="active") return;
+  p.loaded=Math.min(loaded, p.size||loaded);
+  upRender();
+}
+function upSettle(id,status){
+  if(!upState) return;
+  var p=upState.perFile[id];
+  if(p && p.status==="active"){
+    p.status=status;
+    if(status==="done") p.loaded=p.size;
+  }
+  if(status==="done") upState.done++;
+  else if(status==="blocked") upState.blocked++;
+  else upState.failed++;
+  if(upState.done+upState.failed+upState.blocked>=upState.total) upState.finished=true;
+  upRender();
+  if(upState.finished) upFinish();
+}
+function upLoadedBytes(){
+  if(!upState) return 0;
+  var s=0;
+  for(var k in upState.perFile){ var p=upState.perFile[k]; if(p.status==="done") s+=p.size; else if(p.status==="active") s+=p.loaded; }
+  return s;
+}
+function upRender(){
+  if(!upState) return;
+  var settled=upState.done+upState.failed+upState.blocked;
+  var loaded=upLoadedBytes();
+  var pct=upState.totalBytes>0? Math.min(100, Math.round(loaded/upState.totalBytes*100)) : (upState.total? Math.round(settled/upState.total*100):0);
+  if(upState.finished && !upState.failed && !upState.blocked) pct=100;
+  $("upFill").style.width=pct+"%";
+  $("upPct").textContent=pct+"%";
+  $("upCount").textContent=settled+"/"+upState.total;
+  $("upBytes").textContent=upState.totalBytes>0? "• "+fmt(loaded)+" dari "+fmt(upState.totalBytes)+" terkirim" : "";
+  if(!upState.finished){
+    var remain=upState.total-settled;
+    $("upRemain").textContent=remain>0? "• sisa "+remain+" file lagi" : "";
+    var names=[];
+    for(var k in upState.perFile){ if(upState.perFile[k].status==="active") names.push(upState.perFile[k].name); }
+    $("upCurrent").textContent=names.length? ("Sedang naik: "+names[0]+(names.length>1? " +"+(names.length-1)+" file lain":"")) : "Menyiapkan upload…";
+  }
+}
+function upFinish(){
+  var bar=$("uploadBar");
+  var bad=upState.failed+upState.blocked;
+  $("upClose").style.display="";
+  $("upRemain").textContent="";
+  if(bad===0){
+    bar.classList.add("is-done");
+    $("upIco").innerHTML=UP_CHECK;
+    $("upTitle").textContent="Selesai — semua file sudah masuk";
+    $("upCurrent").textContent=upState.done+" dari "+upState.total+" file berhasil diunggah ke Drive.";
+    upHideTimer=setTimeout(upHide,5000);
+  } else {
+    bar.classList.add("is-warn");
+    $("upIco").innerHTML=UP_WARN;
+    $("upTitle").textContent="Upload selesai — ada yang belum masuk";
+    var parts=[];
+    if(upState.done) parts.push(upState.done+" file masuk");
+    if(upState.failed) parts.push(upState.failed+" gagal");
+    if(upState.blocked) parts.push(upState.blocked+" ditahan (semua Drive masuk cadangan 1 GB / penuh)");
+    $("upCurrent").textContent=parts.join(" • ")+".";
+    upHideTimer=setTimeout(upHide,10000);
+  }
+}
+function upHide(){
+  clearTimeout(upHideTimer);
+  $("uploadBar").classList.remove("show");
+  upState=null;
+}
 function accountUsed(id){
   // Pemakaian asli dari Google Drive (storageQuota.usage) bila sudah terbaca;
   // file lokal aplikasi tidak boleh melebihi angka itu, jadi ambil yang terbesar.
@@ -544,8 +682,12 @@ function addFiles(fileList){
   var connected=accounts.some(function(a){ return !!a.token; });
   if(!connected){ toast("Masuk dengan Google / hubungkan ulang akun Drive dulu — upload asli butuh koneksi Drive aktif."); window.scrollTo({top:0,behavior:"smooth"}); return; }
   var list=Array.prototype.slice.call(fileList);
+  if(!list.length) return;
   var done=0, failed=0, blocked=0, pending=list.length;
   uploadsActive+=list.length;
+  // Indikator loading kecil: mulai sesi progres untuk batch ini
+  var totalBytes=0; list.forEach(function(f){ totalBytes+=f.size||0; });
+  upStart(list.length,totalBytes);
   function finish(){
     uploadsActive=Math.max(0,uploadsActive-1);
     if(--pending>0) return;
@@ -555,30 +697,49 @@ function addFiles(fileList){
     render();
   }
   list.forEach(function(file){
+    var upId=upRegister(file);
     var acc=pickAccount(file.size);
     if(!acc){
       // Bedakan penyebabnya: file sebenarnya muat, tapi semua akun harus menjaga cadangan 1 GB
       var fitsSomewhere=accounts.some(function(a){ return a.token && accountFree(a)>=file.size; });
-      if(fitsSomewhere) blocked++; else failed++;
+      if(fitsSomewhere){ blocked++; upSettle(upId,"blocked"); } else { failed++; upSettle(upId,"failed"); }
       finish(); return;
     }
     // Pesan dulu ruangnya di akun tujuan, supaya file berikutnya dalam antrean
     // yang sama langsung dialihkan begitu akun ini menyentuh cadangan 1 GB.
     acc.pending=(acc.pending||0)+file.size;
-    uploadToDrive(acc,file)
-      .then(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); done++; finish(); })
-      .catch(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); failed++; finish(); });
+    uploadToDrive(acc,file,function(loaded){ upProgress(upId,loaded); })
+      .then(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); done++; upSettle(upId,"done"); finish(); })
+      .catch(function(){ acc.pending=Math.max(0,(acc.pending||0)-file.size); failed++; upSettle(upId,"failed"); finish(); });
   });
 }
 
-function uploadToDrive(acc,file){
+function xhrUploadMedia(url,token,file,onProgress){
+  // XMLHttpRequest (bukan fetch) supaya progres byte tiap file terbaca asli
+  // lewat upload.onprogress — indikator kecil jadi bergerak nyata per file.
+  return new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();
+    xhr.open("PATCH",url,true);
+    xhr.setRequestHeader("Authorization","Bearer "+token);
+    xhr.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+    if(xhr.upload){
+      xhr.upload.onprogress=function(e){ if(e.lengthComputable && onProgress) onProgress(e.loaded); };
+      xhr.upload.onload=function(){ if(onProgress) onProgress(file.size||0); };
+    }
+    xhr.onload=function(){ if(xhr.status>=200 && xhr.status<300) resolve(); else reject(new Error("upload")); };
+    xhr.onerror=function(){ reject(new Error("upload")); };
+    xhr.onabort=function(){ reject(new Error("upload")); };
+    xhr.send(file);
+  });
+}
+function uploadToDrive(acc,file,onProgress){
   var headers={Authorization:"Bearer "+acc.token};
-  // 1) create metadata, 2) upload media into it
+  // 1) create metadata, 2) upload media into it (dengan progres byte)
   return fetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},headers),body:JSON.stringify({name:file.name,mimeType:file.type||"application/octet-stream"})})
     .then(function(r){ if(!r.ok) throw new Error("create"); return r.json(); })
     .then(function(meta){
-      return fetch("https://www.googleapis.com/upload/drive/v3/files/"+meta.id+"?uploadType=media",{method:"PATCH",headers:Object.assign({"Content-Type":file.type||"application/octet-stream"},headers),body:file})
-        .then(function(r){ if(!r.ok) throw new Error("upload"); return meta; });
+      return xhrUploadMedia("https://www.googleapis.com/upload/drive/v3/files/"+meta.id+"?uploadType=media",acc.token,file,onProgress)
+        .then(function(){ return meta; });
     })
     .then(function(meta){
       var entry={id:seq++, name:file.name, size:file.size, mime:file.type, cat:catOf(file.name,file.type), url:null, accountId:acc.id, date:Date.now(), driveId:meta.id};
@@ -812,6 +973,7 @@ $("profileBtn").addEventListener("click",openProfile);
 $("profSignInBtn").addEventListener("click",function(){ $("profileDialog").close(); signInGoogle(); });
 $("profRefreshBtn").addEventListener("click",refreshQuotas);
 $("profSignOutBtn").addEventListener("click",function(){ $("profileDialog").close(); signOutAll(); });
+$("upClose").addEventListener("click",function(){ upHide(); });
 
 $("strategy").addEventListener("change",function(){ toast("Strategi penempatan diperbarui."); });
 
@@ -906,7 +1068,7 @@ function checkForUpdate(manual){
 }
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjMiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogRHJpdmVQb29sIHNlcnZpY2Ugd29ya2VyIOKAlCBQV0EgKyB1cGRhdGUgbGl2ZS4KICAgLSBOYXZpZ2FzaSBzZWxhbHUgbmV0d29yay1maXJzdDogaGFsYW1hbiB0ZXJiYXJ1IHNlbGFsdSBkaWFtYmlsIGRhcmkgc2VydmVyLAogICAgIGNhY2hlIGhhbnlhIGphZGkgY2FkYW5nYW4gc2FhdCBvZmZsaW5lLgogICAtIEFzZXQgc2Utb3JpZ2luIG1lbWFrYWkgc3RhbGUtd2hpbGUtcmV2YWxpZGF0ZTogdGFtcGlsIGNlcGF0IGRhcmkgY2FjaGUsCiAgICAgdGFwaSBzYWxpbmFuIHRlcmJhcnUgc2VsYWx1IGRpYW1iaWwgZGkgbGF0YXIgdW50dWsga3VuanVuZ2FuIGJlcmlrdXRueWEuCiAgIC0gUGVzYW4gU0tJUF9XQUlUSU5HIGRhcmkgaGFsYW1hbiBtZW5nYWt0aWZrYW4gdmVyc2kgYmFydSBzZWtldGlrYSwKICAgICBzdXBheWEgYXBsaWthc2kgeWFuZyB0ZXItaW5zdGFsbCBzZWxhbHUgbWVuamFsYW5rYW4gdmVyc2kgdGVyYWtoaXIuICovCnZhciBDQUNIRSA9ICJkcml2ZXBvb2wtdjQiOwp2YXIgU0hFTEwgPSBbIi4uL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChTSEVMTCk7IH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKLy8gSGFsYW1hbiBtZW1pbnRhIHZlcnNpIGJhcnUgaW5pIGxhbmdzdW5nIGFrdGlmICh1cGRhdGUgbGl2ZSB0YW5wYSBtZW51bmdndSBhcGxpa2FzaSBkaXR1dHVwKQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLmRhdGEgJiYgZS5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSB7IHNlbGYuc2tpcFdhaXRpbmcoKTsgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOwogIC8vIEphbmdhbiBjYWNoZSBBUEkgR29vZ2xlIC8gRmlyZWJhc2Ug4oCUIHNlbGFsdSBqYXJpbmdhbiBsYW5nc3VuZwogIGlmICh1cmwuaG9zdG5hbWUuaW5kZXhPZigiZ29vZ2xlYXBpcy5jb20iKSA+IC0xIHx8IHVybC5ob3N0bmFtZS5pbmRleE9mKCJmaXJlYmFzZSIpID4gLTEgfHwgdXJsLmhvc3RuYW1lLmluZGV4T2YoImdzdGF0aWMuY29tIikgPiAtMSB8fCB1cmwuaG9zdG5hbWUuaW5kZXhPZigiYWNjb3VudHMuZ29vZ2xlLmNvbSIpID4gLTEpIHsKICAgIHJldHVybjsKICB9CiAgLy8gUGVtZXJpa3NhYW4gdmVyc2kgZGFyaSBoYWxhbWFuIG1lbWFrYWkgY2FjaGU6Im5vLXN0b3JlIiDigJQgaG9ybWF0aSwgc2VsYWx1IGphcmluZ2FuCiAgaWYgKGUucmVxdWVzdC5jYWNoZSA9PT0gIm5vLXN0b3JlIiB8fCBlLnJlcXVlc3QuY2FjaGUgPT09ICJyZWxvYWQiKSB7CiAgICBlLnJlc3BvbmRXaXRoKGZldGNoKGUucmVxdWVzdCkpOwogICAgcmV0dXJuOwogIH0KICBpZiAoZS5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KCIuLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiKTsgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8vIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgdW50dWsgYXNldCBhcGxpa2FzaSAoaWtvbiwgbWFuaWZlc3QsIGZvbnQgbG9rYWwsIGRsbC4pCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocikgewogICAgICAgIGlmIChyICYmIHIuc3RhdHVzID09PSAyMDAgJiYgZS5yZXF1ZXN0Lm1ldGhvZCA9PT0gIkdFVCIpIHsKICAgICAgICAgIHZhciBjb3B5ID0gci5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=").then(function(reg){
       swReg=reg;
       reg.addEventListener("updatefound",function(){
         var nw=reg.installing; if(!nw) return;
